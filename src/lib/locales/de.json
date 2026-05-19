@@ -1,0 +1,321 @@
+{
+  "sidebar": {
+    "tabs": {
+      "general": "Allgemein",
+      "localization": "Region & Sprache",
+      "storage": "Datenträger",
+      "windows": "Edition",
+      "users": "Benutzer",
+      "software": "Software",
+      "debloat": "Bloatware",
+      "network": "Sicherheit",
+      "network-adv": "Netzwerk",
+      "tweaks": "Optimierung",
+      "ux-tweaks": "UX",
+      "branding": "OEM",
+      "custom": "Skripte"
+    },
+    "footer": {
+      "livePreview": "Live-Vorschau",
+      "hidePreview": "Vorschau ausblenden",
+      "newUpload": "Neu / Hochladen",
+      "generate": "XML generieren"
+    },
+    "filename": "Neue Datei"
+  },
+  "common": {
+    "search": "Suchen...",
+    "enabled": "Aktiviert",
+    "disabled": "Deaktiviert",
+    "active": "Aktiv",
+    "off": "Aus",
+    "remove": "Entfernen",
+    "keep": "Behalten",
+    "all": "Alle",
+    "none": "Keine",
+    "cancel": "Abbrechen",
+    "download": "Herunterladen",
+    "generating": "Generiere...",
+    "yes": "Ja",
+    "no": "Nein"
+  },
+  "general": {
+    "presets": {
+      "title": "Konfigurationsvorgabe",
+      "minimal": {
+        "title": "Sauberes Windows (Minimal)",
+        "desc": "Interaktive Installation. Behält den standardmäßigen Windows-Setup-Ablauf bei, ohne Bloatware-Entfernung oder Systemänderungen."
+      },
+      "default": {
+        "title": "Optimiertes Windows (Standard)",
+        "desc": "Vollautomatische Installation. Erstellt lokale Admin-Konten, überspringt OOBE und aktiviert grundlegende Optimierungen."
+      }
+    },
+    "bypasses": {
+      "title": "Installationsumgehungen",
+      "subtitle": "Windows 11 Hardware-Anforderungsprüfungen umgehen"
+    },
+    "toggles": {
+      "bypassTPMCheck": { "label": "TPM-Prüfung umgehen", "desc": "TPM 2.0-Anforderung für Windows 11 deaktivieren" },
+      "bypassSecureBootCheck": { "label": "Secure Boot umgehen", "desc": "Secure Boot-Anforderung deaktivieren" },
+      "bypassRAMCheck": { "label": "RAM-Prüfung umgehen", "desc": "Mindest-RAM-Anforderung (4GB) deaktivieren" },
+      "bypassStorageCheck": { "label": "Speicherprüfung umgehen", "desc": "Mindestspeicherplatz (64GB) deaktivieren" },
+      "bypassCPUCheck": { "label": "CPU-Prüfung umgehen", "desc": "CPU-Generationsanforderung deaktivieren" },
+      "hideEULA": { "label": "EULA / OOBE überspringen", "desc": "EULA automatisch akzeptieren und OOBE überspringen" }
+    },
+    "change": { "minimal": "Minimal", "default": "Standard" }
+  },
+  "users": {
+    "title": "Benutzerkonten",
+    "add": "Benutzer hinzufügen",
+    "noUsers": "Keine Benutzerkonten. Klicken Sie auf Hinzufügen.",
+    "account": "Konto",
+    "encryptedOn": "Verschlüsselung AN",
+    "encryptedOff": "Verschlüsselung AUS",
+    "fields": {
+      "username": "Benutzername",
+      "password": "Passwort",
+      "group": "Gruppe"
+    },
+    "placeholder": "Benutzername",
+    "group": {
+      "admin": "Administratoren",
+      "user": "Benutzer",
+      "guest": "Gäste"
+    },
+    "change": {
+      "added": "Neuer Benutzer hinzugefügt",
+      "removed": "Benutzer entfernt",
+      "password": "Passwortverschlüsselung"
+    }
+  },
+  "localization": {
+    "title": "Sprache, Region & Tastatur",
+    "fields": {
+      "uILanguage": "Setup-Sprache",
+      "inputLocale": "Eingabe / Tastaturlayout",
+      "systemLocale": "Systemgebietsschema",
+      "userLocale": "Benutzergebietsschema",
+      "timezone": "Zeitzone"
+    },
+    "timezones": {
+      "pacific": "Pazifikzeit (US)",
+      "central": "Mitteleuropäische Zeit",
+      "eastern": "Ostküstenzeit (US)",
+      "gmt": "GMT (Greenwich)",
+      "centralUS": "Zentralzeit (US)"
+    }
+  },
+  "storage": {
+    "title": "Datenträgerverwaltung & Partitionierung",
+    "mode": "Festplattenmodus",
+    "modeHint": "Auto = löschen",
+    "keep": "Vorhandene behalten",
+    "auto": "Automatisch (löschen)",
+    "custom": "Benutzerdefiniert",
+    "partitionScheme": "Partitionsschema",
+    "uefi": "UEFI (GPT)",
+    "bios": "BIOS (MBR)",
+    "diskId": "Datenträger-ID",
+    "winRe": "Datenträger löschen?",
+    "recommended": "Empfohlen",
+    "info": "Der ausgewählte Modus beeinflusst die Partitionierung. UEFI benötigt GPT, BIOS benötigt MBR."
+  },
+  "windows": {
+    "title": "Windows Edition & Lizenz",
+    "fields": {
+      "edition": "Edition",
+      "productKey": "Produktschlüssel",
+      "owner": "Eigentümer",
+      "organization": "Organisation"
+    },
+    "editions": {
+      "pro": "Windows 11 Pro",
+      "proN": "Windows 11 Pro N",
+      "proEducation": "Windows 11 Pro Education",
+      "proWorkstation": "Windows 11 Pro for Workstations",
+      "home": "Windows 11 Home",
+      "homeN": "Windows 11 Home N",
+      "enterprise": "Windows 11 Enterprise",
+      "education": "Windows 11 Education"
+    },
+    "placeholder": {
+      "owner": "z.B. Max Mustermann",
+      "organization": "z.B. ACME GmbH"
+    }
+  },
+  "security": {
+    "title": "Sicherheitseinstellungen",
+    "toggles": {
+      "disableDefender": { "label": "Windows Defender deaktivieren", "desc": "Microsoft Defender Antivirus dauerhaft ausschalten" },
+      "disableSmartScreen": { "label": "SmartScreen deaktivieren", "desc": "SmartScreen-Filter für Apps und Dateien ausschalten" },
+      "enableRDP": { "label": "Remote Desktop (RDP) aktivieren", "desc": "Remote-Desktop-Verbindungen zu diesem PC zulassen" },
+      "enableICMP": { "label": "ICMP / Ping erlauben", "desc": "Eingehende ICMP-Echo-Anfragen durch die Firewall zulassen" }
+    }
+  },
+  "network": {
+    "title": "Erweitertes Netzwerk",
+    "fields": {
+      "ipAddress": "IP-Adresse",
+      "subnetMask": "Subnetzmaske",
+      "defaultGateway": "Standard-Gateway",
+      "preferredDNS": "Bevorzugter DNS",
+      "alternateDNS": "Alternativer DNS"
+    },
+    "placeholder": {
+      "ip": "192.168.1.100",
+      "mask": "255.255.255.0",
+      "gateway": "192.168.1.1",
+      "dns1": "1.1.1.1",
+      "dns2": "8.8.8.8"
+    }
+  },
+  "software": {
+    "title": "Automatische Softwareinstallation",
+    "selected": "ausgewählt",
+    "search": "Suchen...",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Alle abwählen"
+  },
+  "debloat": {
+    "title": "Bloatware & Dienste",
+    "selected": "ausgewählt",
+    "parsed": "Aus XML erkannt",
+    "catalog": "Empfohlene Entfernungen",
+    "removedVia": "Entfernt via PowerShell",
+    "removes": "Entfernt",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Alle abwählen"
+  },
+  "tweaks": {
+    "title": "Erweiterte Systemoptimierung",
+    "enabled": "aktiv",
+    "selectAll": "Alle auswählen",
+    "deselectAll": "Alle abwählen"
+  },
+  "ux": {
+    "title": "UX & Leistungsoptimierung",
+    "toggles": {
+      "skipFirstLogin": { "label": "Anmeldeanimation überspringen", "desc": "Begrüßungsanimation bei der ersten Anmeldung überspringen" },
+      "classicContext": { "label": "Klassisches Kontextmenü", "desc": "Windows 10-Kontextmenü wiederherstellen" },
+      "stickyKeys": { "label": "StickyKeys deaktivieren", "desc": "StickyKeys-Abfrage nach 5× Umschalttaste verhindern" },
+      "taskbarSearch": { "label": "Suche ausblenden", "desc": "Das Suchsymbol in der Taskleiste ausblenden" },
+      "taskbarChat": { "label": "Chat-Symbol ausblenden", "desc": "Chat-Symbol aus der Taskleiste ausblenden" },
+      "taskViewBtn": { "label": "Task-Ansicht ausblenden", "desc": "Task View-Schaltfläche ausblenden" },
+      "widgets": { "label": "Widgets ausblenden", "desc": "Widgets-Schaltfläche aus der Taskleiste ausblenden" },
+      "copilot": { "label": "Copilot deaktivieren", "desc": "Windows Copilot-Integration deaktivieren" },
+      "snapLayout": { "label": "Snap-Layout deaktivieren", "desc": "Popup für Snap-Layout beim Überfahren von Fenstern deaktivieren" },
+      "oneDrive": { "label": "OneDrive entfernen", "desc": "OneDrive-Integration deinstallieren" },
+      "suggestedContent": { "label": "Vorschläge deaktivieren", "desc": "Vorgeschlagene Inhalte in Einstellungen deaktivieren" }
+    }
+  },
+  "branding": {
+    "title": "OEM-Informationen & Branding",
+    "fields": {
+      "manufacturer": "Hersteller",
+      "model": "Modell",
+      "supportUrl": "Support-URL",
+      "supportPhone": "Support-Telefon",
+      "supportHours": "Support-Zeiten",
+      "logoPath": "Logo/Hintergrund-URL"
+    },
+    "placeholder": {
+      "manufacturer": "z.B. Dell Inc.",
+      "model": "z.B. XPS 15",
+      "supportUrl": "https://support.example.com",
+      "supportPhone": "+49 800 123 456",
+      "supportHours": "z.B. Mo-Fr 8-17",
+      "logoPath": "https://example.com/logo.bmp"
+    }
+  },
+  "custom": {
+    "title": "Benutzerdefinierte PowerShell-Skripte",
+    "firstLogon": "Erstanmeldebefehle",
+    "synchronous": "Synchrone Befehle",
+    "placeholder": {
+      "firstLogon": "# FirstLogon PowerShell-Befehle hier eingeben...",
+      "synchronous": "# Synchrone Befehle hier eingeben..."
+    },
+    "info": {
+      "firstLogon": "Diese Befehle werden einmalig bei der ersten Anmeldung während OOBE ausgeführt.",
+      "synchronous": "Diese Befehle werden während des Specialize-Durchlaufs vor dem ersten Start ausgeführt."
+    },
+    "changed": "Benutzerdefinierte Skripte",
+    "changedDetail": "Skriptinhalt aktualisiert"
+  },
+  "upload": {
+    "title": "UnattendForge",
+    "subtitle": "Windows Answer File Editor & Generator",
+    "dropzone": {
+      "title": "Hochladen & Bearbeiten",
+      "desc": "Vorhandene autounattend.xml parsen",
+      "format": ".xml Format"
+    },
+    "create": {
+      "title": "Neue Datei erstellen",
+      "desc": "Von Grund auf mit Standardwerten beginnen",
+      "button": "Neue Datei"
+    },
+    "errors": {
+      "invalid": "Ungültige Datei. Bitte wählen Sie eine .xml-Datei.",
+      "failed": "Die XML-Datei konnte nicht verarbeitet werden."
+    },
+    "loading": "Verarbeite Datei..."
+  },
+  "preview": {
+    "title": "XML-Vorschau",
+    "chars": "{{count}} Zeichen",
+    "lines": "{{count}} Zeilen",
+    "copy": "Kopieren",
+    "copied": "Kopiert!"
+  },
+  "summary": {
+    "title": "Exportzusammenfassung",
+    "stats": {
+      "bypasses": "Umgehungen",
+      "users": "Benutzer",
+      "disks": "Datenträger",
+      "debloat": "Bloatware",
+      "software": "Software",
+      "tweaks": "Optimierung",
+      "ux": "UX",
+      "security": "Sicherheit",
+      "oem": "OEM",
+      "scripts": "Skripte"
+    },
+    "changeLog": "Änderungsprotokoll",
+    "noChanges": "Keine Änderungen",
+    "cancel": "Abbrechen",
+    "generate": "Generieren & Herunterladen",
+    "generating": "Generiere...",
+    "downloaded": "autounattend.xml heruntergeladen",
+    "error": "Generierung fehlgeschlagen"
+  },
+  "dashboard": {
+    "reset": "Zurücksetzen",
+    "tab": "Aktiver Tab",
+    "generate": "Generieren"
+  },
+  "validation": {
+    "noUsers": "Für die Standardvorgabe ist mindestens ein Benutzer erforderlich",
+    "emptyUser": "Alle Benutzer müssen einen nicht leeren Namen haben",
+    "diskWipe": "Der Datenträger wird formatiert – alle vorhandenen Daten gehen verloren",
+    "defenderBlock": "Defender ist deaktiviert, aber winget-Pakete ausgewählt – Downloads könnten blockiert werden"
+  },
+  "toasts": {
+    "parseSuccess": "{{file}} erfolgreich verarbeitet",
+    "parseError": "Datei konnte nicht verarbeitet werden",
+    "networkError": "Netzwerkfehler beim Hochladen",
+    "createSuccess": "Neue Antwortdatei mit Standardeinstellungen erstellt",
+    "downloadSuccess": "autounattend.xml heruntergeladen",
+    "generateError": "Generierung fehlgeschlagen",
+    "copySuccess": "XML kopiert"
+  },
+  "api": {
+    "noFile": "Keine Datei bereitgestellt.",
+    "invalidType": "Ungültiger Dateityp. Nur .xml-Dateien werden akzeptiert.",
+    "invalidXml": "Dies ist keine gültige Windows Unattend-Datei. Das Stammelement <unattend> wurde nicht gefunden.",
+    "parseFailed": "XML-Datei konnte nicht verarbeitet werden: {{message}}",
+    "missingData": "Fehlende verarbeitete Daten"
+  }
+}

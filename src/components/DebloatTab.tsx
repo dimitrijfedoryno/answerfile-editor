@@ -1,208 +1,125 @@
 'use client';
 
-import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Search,
-  PackageX,
-  Gamepad2,
-  Cloud,
-  Music,
-  Video,
-  Globe,
-  MessageSquare,
-  Bot,
-  Monitor,
-  type LucideIcon,
-} from 'lucide-react';
+import { PackageX } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-
-const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  Xbox: Gamepad2,
-  OneDrive: Cloud,
-  Teams: MessageSquare,
-  Copilot: Bot,
-  Edge: Globe,
-  Bing: Search,
-  Music: Music,
-  Video: Video,
-  Skype: MessageSquare,
-  Phone: Monitor,
-  default: PackageX,
-};
-
-function getCategoryIcon(appName: string): LucideIcon {
-  for (const [key, icon] of Object.entries(CATEGORY_ICONS)) {
-    if (appName.toLowerCase().includes(key.toLowerCase())) return icon;
-  }
-  return CATEGORY_ICONS.default;
-}
+import { DEBLOAT_CATALOG } from '@/lib/parser';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function DebloatTab() {
   const { state, dispatch, addChange } = useApp();
-  const [search, setSearch] = useState('');
+  const { t, localeLabel } = useTranslation();
 
-  const toggleItem = (id: string) => {
-    const item = state.debloat.find((d) => d.id === id);
-    if (item) {
-      dispatch({ type: 'TOGGLE_DEBLOAT', payload: id });
-      addChange(
-        'toggled',
-        item.displayName,
-        item.enabled ? 'Disabled (kept)' : 'Enabled (will remove)'
-      );
-    }
+  const toggleDebloat = (itemId: string) => {
+    const item = state.debloat.find((d) => d.id === itemId);
+    if (!item) return;
+    dispatch({ type: 'TOGGLE_DEBLOAT', payload: itemId });
+    const catalogItem = DEBLOAT_CATALOG.find((c) => c.id === itemId);
+    const name = catalogItem ? localeLabel(catalogItem.displayName) : item.appName;
+    addChange('toggled', name, item.enabled ? 'Disabled' : 'Enabled');
   };
 
-  const toggleAll = (enabled: boolean) => {
-    const updated = state.debloat.map((d) => ({ ...d, enabled }));
-    dispatch({ type: 'SET_DEBLOAT', payload: updated });
-    addChange(
-      'toggled',
-      `All apps`,
-      enabled ? 'Marked all for removal' : 'Kept all apps'
-    );
-  };
-
-  const activeCount = useMemo(
-    () => state.debloat.filter((d) => d.enabled).length,
-    [state.debloat]
-  );
-
-  const filtered =
-    search.trim() === ''
-      ? state.debloat
-      : state.debloat.filter(
-          (d) =>
-            d.displayName.toLowerCase().includes(search.toLowerCase()) ||
-            d.appName.toLowerCase().includes(search.toLowerCase())
-        );
-
-  if (state.debloat.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-16 text-text-dim">
-        <PackageX size={48} className="mb-4 opacity-40" />
-        <p className="text-lg font-medium">No removable packages detected</p>
-        <p className="text-sm mt-1">
-          The PowerShell script does not contain Remove-AppxPackage commands.
-        </p>
-      </div>
-    );
-  }
+  const totalEnabled = state.debloat.filter((d) => d.enabled).length;
+  const parsedItems = state.debloat.filter((d) => d.lineIndex !== -1);
+  const catalogItems = state.debloat.filter((d) => d.lineIndex === -1);
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <div className="flex items-center gap-2">
-          <PackageX size={20} className="text-accent" />
-          <h2 className="text-lg font-semibold">Bloatware &amp; Services</h2>
-          <span className="text-xs bg-accent/10 text-accent px-2 py-0.5 rounded-full border border-accent/20">
-            {activeCount} to remove
-          </span>
-          <span className="text-xs text-text-dim">
-            of {state.debloat.length} detected
-          </span>
+    <div className="space-y-10">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <PackageX size={24} className="text-accent" />
+          <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('debloat.title')}</h2>
         </div>
-        <div className="flex gap-2">
+        <div className="flex items-center gap-3">
+          <span className="text-sm text-text-dim">
+            {totalEnabled}/{state.debloat.length} {t('debloat.selected')}
+          </span>
           <button
-            onClick={() => toggleAll(true)}
-            className="px-3 py-1.5 text-xs rounded-lg bg-danger/10 border border-danger/30 text-danger hover:bg-danger/20 transition-all"
+            onClick={() => dispatch({ type: 'SET_ALL_DEBLOAT', payload: true })}
+            className="h-10 px-4 rounded-xl bg-accent/10 border border-accent/30 text-xs font-medium text-accent hover:bg-accent/20 transition-all"
           >
-            Select All
+            {t('debloat.selectAll')}
           </button>
           <button
-            onClick={() => toggleAll(false)}
-            className="px-3 py-1.5 text-xs rounded-lg bg-surface-active border border-border text-text-muted hover:text-text transition-all"
+            onClick={() => dispatch({ type: 'SET_ALL_DEBLOAT', payload: false })}
+            className="h-10 px-4 rounded-xl bg-surface border border-border text-xs font-medium text-text-dim hover:text-text hover:border-zinc-600 transition-all"
           >
-            Deselect All
+            {t('debloat.deselectAll')}
           </button>
         </div>
       </div>
 
-      <div className="relative">
-        <Search
-          size={16}
-          className="absolute left-3 top-1/2 -translate-y-1/2 text-text-dim"
-        />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search apps..."
-          className="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent transition-colors"
-        />
-      </div>
-
-      <div className="space-y-1 max-h-[400px] overflow-y-auto pr-1">
-        {filtered.map((item, idx) => {
-          const Icon = getCategoryIcon(item.appName);
-          return (
-            <motion.div
-              key={item.id}
-              initial={{ opacity: 0, y: -5 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: idx * 0.02 }}
-              onClick={() => toggleItem(item.id)}
-              className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer border transition-all ${
-                item.enabled
-                  ? 'bg-surface-active border-accent/30 hover:border-accent/50'
-                  : 'bg-surface/50 border-border hover:border-text-dim/30 opacity-70'
-              }`}
-            >
-              <div
-                className={`shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${
+      {parsedItems.length > 0 && (
+        <div>
+          <p className="text-sm font-semibold text-text-dim mb-4 uppercase tracking-wider">{t('debloat.parsed')}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {parsedItems.map((item) => (
+              <motion.button
+                key={item.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                onClick={() => toggleDebloat(item.id)}
+                className={`text-left p-6 rounded-2xl border transition-all ${
                   item.enabled
-                    ? 'bg-accent border-accent'
-                    : 'bg-transparent border-border'
+                    ? 'border-accent/50 bg-accent/5'
+                    : 'border-border bg-surface/50 hover:border-zinc-600'
                 }`}
               >
-                {item.enabled && (
-                  <motion.svg
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    className="w-3 h-3 text-white"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={3}
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </motion.svg>
-                )}
-              </div>
-
-              <span className="shrink-0 w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-text-dim">
-                <Icon size={16} />
-              </span>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-text truncate">
-                  {item.displayName}
-                </p>
-                <p className="text-xs text-text-muted truncate">
-                  {item.appName}
-                </p>
-              </div>
-
-              <span
-                className={`shrink-0 text-xs px-2 py-0.5 rounded-full ${
-                  item.enabled
-                    ? 'bg-danger/10 text-danger border border-danger/20'
-                    : 'bg-surface text-text-dim border border-border'
-                }`}
-              >
-                {item.enabled ? 'Remove' : 'Keep'}
-              </span>
-            </motion.div>
-          );
-        })}
-      </div>
-
-      {filtered.length === 0 && (
-        <div className="text-center py-8 text-text-dim text-sm">
-          No apps match your search.
+                <div className="flex items-start gap-4">
+                  <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-base font-bold ${
+                    item.enabled ? 'bg-accent/20 text-accent' : 'bg-surface-dark text-text-dim'
+                  }`}>
+                    <PackageX size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`text-base font-medium truncate ${item.enabled ? 'text-white' : 'text-text'}`}>
+                      {item.appName}
+                    </p>
+                    <p className="text-sm text-text-muted mt-1">{t('debloat.removedVia')}</p>
+                  </div>
+                </div>
+              </motion.button>
+            ))}
+          </div>
         </div>
       )}
+
+      <div>
+        <p className="text-sm font-semibold text-text-dim mb-4 uppercase tracking-wider">{t('debloat.catalog')}</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {catalogItems.map((item) => {
+            const catalogItem = DEBLOAT_CATALOG.find((c) => c.id === item.id);
+            const displayName = catalogItem ? localeLabel(catalogItem.displayName) : item.appName;
+            return (
+              <motion.button
+                key={item.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                onClick={() => toggleDebloat(item.id)}
+                className={`text-left p-6 rounded-2xl border transition-all ${
+                  item.enabled
+                    ? 'border-accent/50 bg-accent/5'
+                    : 'border-border bg-surface/50 hover:border-zinc-600'
+                }`}
+              >
+                <div className="flex items-start gap-4">
+                  <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-base font-bold ${
+                    item.enabled ? 'bg-accent/20 text-accent' : 'bg-surface-dark text-text-dim'
+                  }`}>
+                    <PackageX size={18} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className={`text-base font-medium truncate ${item.enabled ? 'text-white' : 'text-text'}`}>
+                      {displayName}
+                    </p>
+                    <p className="text-sm text-text-muted mt-1">{t('debloat.removes')} {item.appName}</p>
+                  </div>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }

@@ -1,189 +1,164 @@
 'use client';
 
-import { useCallback, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Upload, FileCode, Loader2, FilePlus2 } from 'lucide-react';
+import { useCallback, useState, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Upload, Hammer, FileText, AlertCircle, Loader2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { parseUnattendXML } from '@/lib/parser';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function UploadZone() {
-  const { dispatch, addToast } = useApp();
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [isDragging, setIsDragging] = useState(false);
+  const { state, dispatch } = useApp();
+  const { t } = useTranslation();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [isDragOver, setIsDragOver] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [parseError, setParseError] = useState<string | null>(null);
 
-  const handleFile = useCallback(
-    async (file: File) => {
-      dispatch({ type: 'SET_LOADING', payload: true });
+  const handleParse = useCallback(async (xml: string, filename: string) => {
+    setIsLoading(true);
+    setParseError(null);
+    try {
+      const result = parseUnattendXML(xml);
+      dispatch({ type: 'SET_PARSED_DATA', payload: { ...result, filename } });
+    } catch {
+      setParseError(t('upload.errors.failed'));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [dispatch, t]);
 
-      const formData = new FormData();
-      formData.append('file', file);
+  const handleFile = useCallback(async (file: File) => {
+    if (!file.name.endsWith('.xml')) {
+      setParseError(t('upload.errors.invalid'));
+      return;
+    }
+    const text = await file.text();
+    handleParse(text, file.name);
+  }, [handleParse, t]);
 
-      try {
-        const res = await fetch('/api/parse', {
-          method: 'POST',
-          body: formData,
-        });
-
-        const json = await res.json();
-
-        if (!res.ok || !json.success) {
-          addToast('error', json.error || 'Failed to parse file');
-          dispatch({ type: 'SET_LOADING', payload: false });
-          return;
-        }
-
-        dispatch({ type: 'SET_PARSED_DATA', payload: json.data });
-        addToast('success', `Parsed ${file.name} successfully`);
-      } catch {
-        addToast('error', 'Network error while uploading file');
-        dispatch({ type: 'SET_LOADING', payload: false });
-      }
-    },
-    [dispatch, addToast]
-  );
-
-  const onCreateNew = useCallback(() => {
-    dispatch({ type: 'SET_CREATE_MODE' });
-    addToast('info', 'New answer file created with default settings');
-  }, [dispatch, addToast]);
-
-  const onDrop = useCallback(
-    (e: React.DragEvent) => {
-      e.preventDefault();
-      setIsDragging(false);
-      const file = e.dataTransfer.files?.[0];
-      if (file) handleFile(file);
-    },
-    [handleFile]
-  );
-
-  const onDragOver = useCallback((e: React.DragEvent) => {
+  const handleDrop = useCallback(async (e: React.DragEvent) => {
     e.preventDefault();
-    setIsDragging(true);
-  }, []);
+    setIsDragOver(false);
+    const file = e.dataTransfer.files[0];
+    if (file) await handleFile(file);
+  }, [handleFile]);
 
-  const onDragLeave = useCallback(() => setIsDragging(false), []);
+  const handleClick = () => fileInputRef.current?.click();
 
-  const onClick = () => inputRef.current?.click();
-
-  const onInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) handleFile(file);
+    if (file) await handleFile(file);
   };
 
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
-      className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] px-4"
-    >
-      <motion.div
-        initial={{ scale: 0.9 }}
-        animate={{ scale: 1 }}
-        transition={{ delay: 0.2, duration: 0.5 }}
-        className="mb-10 text-center"
-      >
-        <h1 className="text-4xl font-bold tracking-tight glow-text">
-          Unattend<span className="text-gold">Forge</span>
-        </h1>
-        <p className="mt-2 text-text-muted text-sm">
-          Windows Answer File Editor &amp; Generator
-        </p>
-      </motion.div>
+  const handleCreateNew = () => {
+    dispatch({ type: 'SET_CREATE_MODE' });
+  };
 
-      <div className="w-full max-w-2xl grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Upload existing card */}
-        <motion.div
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-        >
-          <div
-            onDrop={onDrop}
-            onDragOver={onDragOver}
-            onDragLeave={onDragLeave}
-            onClick={onClick}
-            className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-8 text-center transition-all duration-300 h-full flex flex-col items-center justify-center ${
-              isDragging
-                ? 'border-accent bg-accent-glow scale-[1.02]'
-                : 'border-border bg-surface/50 hover:border-accent/50 hover:bg-surface'
+  if (state.isCreateMode || state.parsedData) {
+    return null;
+  }
+
+  return (
+    <div className="min-h-screen bg-zinc-950 flex items-center justify-center p-4">
+      <div className="w-full max-w-4xl space-y-6">
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-3 mb-3">
+            <Hammer size={32} className="text-amber-500" />
+            <h1 className="text-4xl font-extrabold tracking-tight bg-gradient-to-r from-amber-400 via-amber-500 to-yellow-600 bg-clip-text text-transparent">
+              {t('upload.title')}
+            </h1>
+          </div>
+          <p className="text-zinc-400 text-sm">{t('upload.subtitle')}</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            onDrop={handleDrop}
+            onDragOver={(e) => { e.preventDefault(); setIsDragOver(true); }}
+            onDragLeave={() => setIsDragOver(false)}
+            onClick={handleClick}
+            className={`relative cursor-pointer p-10 rounded-2xl border-2 border-dashed transition-all duration-300 ${
+              isDragOver
+                ? 'border-blue-500 bg-blue-500/10 shadow-[0_0_30px_rgba(59,130,246,0.15)]'
+                : 'border-zinc-700/50 hover:border-zinc-500 bg-zinc-900/50'
             }`}
           >
             <input
-              ref={inputRef}
+              ref={fileInputRef}
               type="file"
               accept=".xml"
-              onChange={onInputChange}
               className="hidden"
+              onChange={handleFileSelect}
             />
-            <div className="p-4 rounded-full bg-surface-active border border-border mb-4">
-              <Upload size={28} className="text-accent" />
+            <div className="flex flex-col items-center text-center">
+              <div className={`p-4 rounded-2xl mb-4 transition-all ${
+                isDragOver ? 'bg-blue-500/20 scale-110' : 'bg-zinc-800/50'
+              }`}>
+                <Upload size={36} className={isDragOver ? 'text-blue-400' : 'text-zinc-400'} />
+              </div>
+              <p className="text-base font-semibold text-white mb-1">{t('upload.dropzone.title')}</p>
+              <p className="text-sm text-zinc-400">{t('upload.dropzone.desc')}</p>
+              <span className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-zinc-800 text-xs text-zinc-400 border border-zinc-700/50">
+                <FileText size={14} />
+                {t('upload.dropzone.format')}
+              </span>
             </div>
-            <p className="text-base font-medium text-text">
-              {isDragging ? 'Drop your file here' : 'Upload &amp; Edit'}
-            </p>
-            <p className="mt-1 text-xs text-text-muted">
-              Parse an existing autounattend.xml
-            </p>
-            <div className="mt-4 flex items-center gap-1.5 text-xs text-text-dim">
-              <FileCode size={13} />
-              <span>.xml format</span>
-            </div>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* Create new card */}
-        <motion.div
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.35, duration: 0.5 }}
-        >
-          <button
-            onClick={onCreateNew}
-            className="w-full h-full rounded-2xl border-2 border-border bg-surface/50 p-8 text-center transition-all duration-300 hover:border-gold/50 hover:bg-surface hover:shadow-lg hover:shadow-gold/5 flex flex-col items-center justify-center"
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.1 }}
+            className="flex flex-col justify-center"
           >
-            <div className="p-4 rounded-full bg-gold/10 border border-gold/20 mb-4">
-              <FilePlus2 size={28} className="text-gold" />
+            <div className="p-6 rounded-2xl border border-zinc-800/50 bg-zinc-900/30 space-y-4">
+              <div className="text-center">
+                <div className="p-3 rounded-xl bg-zinc-800/50 inline-flex mb-3">
+                  <Hammer size={28} className="text-amber-500" />
+                </div>
+                <h3 className="text-base font-semibold text-white">{t('upload.create.title')}</h3>
+                <p className="text-sm text-zinc-400 mt-1">{t('upload.create.desc')}</p>
+              </div>
+              <button
+                onClick={handleCreateNew}
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-semibold text-sm shadow-[0_0_15px_rgba(245,158,11,0.15)] hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-all duration-300"
+              >
+                {t('upload.create.button')}
+              </button>
             </div>
-            <p className="text-base font-medium text-text">
-              Create New File
-            </p>
-            <p className="mt-1 text-xs text-text-muted">
-              Start from scratch with defaults
-            </p>
-            <div className="mt-4 flex items-center gap-1.5 text-xs text-text-dim">
-              <span>cs-CZ · Keep disks · Admin user</span>
-            </div>
-          </button>
-        </motion.div>
-      </div>
-
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.6 }}
-        className="mt-8 text-xs text-text-dim max-w-md text-center leading-relaxed"
-      >
-        Drag your <code className="text-accent">autounattend.xml</code> file
-        to parse existing settings, or create a new file with sensible defaults
-        and configure everything from scratch.
-      </motion.p>
-    </motion.div>
-  );
-}
-
-export function LoadingSkeleton() {
-  return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-80px)] px-4">
-      <div className="w-full max-w-lg space-y-6">
-        <div className="flex justify-center">
-          <Loader2 size={48} className="text-accent animate-spin" />
+          </motion.div>
         </div>
-        <div className="space-y-3">
-          <div className="skeleton h-8 w-3/4 mx-auto" />
-          <div className="skeleton h-4 w-1/2 mx-auto" />
-        </div>
-        <div className="skeleton h-48 w-full" />
+
+        <AnimatePresence>
+          {isLoading && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center justify-center gap-3 py-4"
+            >
+              <Loader2 size={20} className="text-blue-400 animate-spin" />
+              <span className="text-sm text-zinc-400">{t('upload.loading')}</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <AnimatePresence>
+          {parseError && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="flex items-center gap-3 p-4 rounded-xl bg-red-950/40 border border-red-500/20"
+            >
+              <AlertCircle size={18} className="text-red-400 shrink-0" />
+              <p className="text-sm text-red-300">{parseError}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );

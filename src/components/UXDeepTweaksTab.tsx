@@ -1,76 +1,61 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Zap, SkipForward, Menu, Keyboard, Battery } from 'lucide-react';
+import { Cpu, Wand2 } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import type { UXDeepTweaks } from '@/lib/types';
-
-const POWER_SCHEMES = [
-  { value: 'balanced', label: 'Balanced', desc: 'Default balanced power plan' },
-  { value: 'high-performance', label: 'High Performance', desc: 'Maximum performance, higher energy use' },
-  { value: 'ultimate-performance', label: 'Ultimate Performance', desc: 'For high-end workstations (Server SKUs)' },
-] as const;
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function UXDeepTweaksTab() {
   const { state, dispatch, addChange } = useApp();
-  const ux = state.uxDeepTweaks;
+  const { t } = useTranslation();
 
-  const setScheme = (powerScheme: UXDeepTweaks['powerScheme']) => {
-    dispatch({ type: 'SET_UX_DEEP_TWEAKS', payload: { ...ux, powerScheme } });
-    const name = POWER_SCHEMES.find((p) => p.value === powerScheme)?.label || powerScheme;
-    addChange('modified', 'Power Scheme', `Set to ${name}`);
+  const ux = state.uxDeepTweaks as unknown as Record<string, string | boolean>;
+
+  const handleToggle = (field: string, checked: boolean) => {
+    dispatch({ type: 'SET_UX_DEEP_TWEAKS', payload: { ...state.uxDeepTweaks, [field]: checked } });
+    addChange('toggled', t(`ux.toggles.${field}.label`), checked ? t('common.enabled') : t('common.disabled'));
   };
 
-  const toggle = (key: keyof typeof ux, label: string) => {
-    dispatch({ type: 'SET_UX_DEEP_TWEAKS', payload: { ...ux, [key]: !ux[key] } });
-    addChange('toggled', label, ux[key] ? 'Disabled' : 'Enabled');
-  };
+  const toggles: { key: string; icon: React.ReactNode; labelKey: string; descKey: string }[] = [
+    { key: 'skipFirstLoginAnimation', icon: <Cpu size={22} />, labelKey: 'ux.toggles.skipFirstLogin.label', descKey: 'ux.toggles.skipFirstLogin.desc' },
+    { key: 'classicContextMenu', icon: <Wand2 size={22} />, labelKey: 'ux.toggles.classicContext.label', descKey: 'ux.toggles.classicContext.desc' },
+    { key: 'disableStickyKeys', icon: <Cpu size={22} />, labelKey: 'ux.toggles.stickyKeys.label', descKey: 'ux.toggles.stickyKeys.desc' },
+  ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 mb-2">
-        <Zap size={20} className="text-accent" />
-        <h2 className="text-lg font-semibold">UX &amp; Performance Tweaks</h2>
+    <div className="space-y-10">
+      <div className="flex items-center gap-3">
+        <Cpu size={24} className="text-accent" />
+        <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('ux.title')}</h2>
       </div>
 
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-xl bg-surface border border-border">
-        <div className="flex items-start gap-3 mb-3">
-          <Battery size={18} className="text-accent mt-0.5" />
-          <div>
-            <p className="text-sm font-medium text-text">Default Power Scheme</p>
-            <p className="text-xs text-text-muted">Select the active power plan after installation</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-          {POWER_SCHEMES.map((s) => (
-            <button key={s.value} onClick={() => setScheme(s.value)} className={`p-3 rounded-xl border-2 text-left transition-all ${ux.powerScheme === s.value ? 'border-accent bg-accent-glow' : 'border-border bg-surface-active hover:border-accent/30'}`}>
-              <p className="text-sm font-medium text-text">{s.label}</p>
-              <p className="text-xs text-text-muted mt-0.5">{s.desc}</p>
-            </button>
-          ))}
-        </div>
-      </motion.div>
-
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="space-y-2">
-        {[
-          { key: 'skipFirstLoginAnimation', icon: <SkipForward size={18} />, label: 'Skip First Login Animation', desc: 'Bypass "Hi / We\'re getting things ready" animation' },
-          { key: 'classicContextMenu', icon: <Menu size={18} />, label: 'Classic Context Menu', desc: 'Restore full Windows 10 right-click menu (no "Show more options")' },
-          { key: 'disableStickyKeys', icon: <Keyboard size={18} />, label: 'Disable Sticky Keys', desc: 'Prevent Sticky Keys prompt after 5× Shift press' },
-        ].map((item) => (
-          <div key={item.key} className="flex items-center justify-between p-4 rounded-xl bg-surface border border-border hover:border-accent/30 transition-all">
-            <div className="flex items-start gap-3">
-              <span className={`mt-0.5 ${ux[item.key as keyof typeof ux] ? 'text-accent' : 'text-text-dim'}`}>{item.icon}</span>
-              <div>
-                <p className="text-sm font-medium text-text">{item.label}</p>
-                <p className="text-xs text-text-muted mt-0.5">{item.desc}</p>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {toggles.map((tog, idx) => (
+          <motion.div
+            key={tog.key}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.05 }}
+            className="p-8 rounded-2xl bg-surface border border-border"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-start gap-4 min-w-0">
+                <span className="mt-1 shrink-0 text-text-dim">{tog.icon}</span>
+                <div className="min-w-0">
+                  <p className="text-base font-medium text-text">{t(tog.labelKey)}</p>
+                  <p className="text-sm text-text-muted mt-1.5 leading-relaxed">{t(tog.descKey)}</p>
+                </div>
               </div>
+              <button
+                onClick={() => handleToggle(tog.key, !ux[tog.key] as boolean)}
+                className={`relative shrink-0 ml-4 w-14 h-7 rounded-full transition-colors duration-300 ${ux[tog.key] ? 'bg-red-500' : 'bg-border'}`}
+              >
+                <span className={`absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white transition-transform duration-300 shadow-md ${ux[tog.key] ? 'translate-x-7' : 'translate-x-0'}`} />
+              </button>
             </div>
-            <button onClick={() => toggle(item.key as keyof typeof ux, item.label)} className={`relative shrink-0 w-12 h-6 rounded-full transition-colors ${ux[item.key as keyof typeof ux] ? 'bg-accent' : 'bg-border'}`}>
-              <span className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white transition-transform shadow-md ${ux[item.key as keyof typeof ux] ? 'translate-x-6' : 'translate-x-0'}`} />
-            </button>
-          </div>
+          </motion.div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

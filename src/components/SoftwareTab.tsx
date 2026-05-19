@@ -1,83 +1,95 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import { Search, Package, Globe, Code2, Gamepad2, Headphones, Wrench, MessageSquare } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Package, Search } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-
-const CATEGORIES: Record<string, { label: string; icon: React.ReactNode }> = {
-  browsers: { label: 'Browsers', icon: <Globe size={16} /> },
-  development: { label: 'Development', icon: <Code2 size={16} /> },
-  games: { label: 'Gaming', icon: <Gamepad2 size={16} /> },
-  multimedia: { label: 'Multimedia', icon: <Headphones size={16} /> },
-  utilities: { label: 'Utilities', icon: <Wrench size={16} /> },
-  communication: { label: 'Communication', icon: <MessageSquare size={16} /> },
-};
+import { SOFTWARE_CATALOG } from '@/lib/parser';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function SoftwareTab() {
   const { state, dispatch, addChange } = useApp();
-  const [search, setSearch] = useState('');
+  const { t, localeLabel } = useTranslation();
 
-  const toggle = (id: string) => {
+  const togglePackage = (id: string) => {
     const pkg = state.softwarePackages.find((p) => p.id === id);
-    if (pkg) {
-      dispatch({ type: 'TOGGLE_SOFTWARE', payload: id });
-      addChange('toggled', pkg.name, pkg.enabled ? 'Removed from install list' : 'Added to install list');
-    }
+    if (!pkg) return;
+    dispatch({ type: 'TOGGLE_SOFTWARE', payload: id });
+    const catalogItem = SOFTWARE_CATALOG.find((c) => c.id === id);
+    const name = catalogItem ? localeLabel(catalogItem.name) : pkg.wingetId;
+    addChange('toggled', name, pkg.enabled ? 'Disabled' : 'Enabled');
   };
 
-  const filtered = useMemo(() => {
-    if (!search.trim()) return state.softwarePackages;
-    const q = search.toLowerCase();
-    return state.softwarePackages.filter((p) => p.name.toLowerCase().includes(q) || p.wingetId.toLowerCase().includes(q));
-  }, [state.softwarePackages, search]);
-
-  const categories = [...new Set(filtered.map((p) => p.category))];
-
-  if (state.softwarePackages.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center py-16 text-text-dim">
-        <Package size={48} className="mb-4 opacity-40" />
-        <p className="text-lg font-medium">Software catalog ready</p>
-        <p className="text-sm mt-1">Select apps to install automatically via winget after Windows setup.</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 mb-2">
-        <Package size={20} className="text-accent" />
-        <h2 className="text-lg font-semibold">Automatic Software Installation</h2>
-        <span className="text-xs text-text-dim ml-auto">{state.softwarePackages.filter((p) => p.enabled).length} selected</span>
-      </div>
-
-      <div className="relative">
-        <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-dim" />
-        <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search apps..." className="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent transition-colors" />
-      </div>
-
-      {categories.map((cat) => (
-        <div key={cat} className="rounded-xl bg-surface border border-border overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-2.5 bg-surface-active border-b border-border text-sm font-medium text-text">
-            {CATEGORIES[cat]?.icon}
-            {CATEGORIES[cat]?.label || cat}
-          </div>
-          <div className="divide-y divide-border max-h-64 overflow-y-auto">
-            {filtered.filter((p) => p.category === cat).map((pkg) => (
-              <div key={pkg.id} onClick={() => toggle(pkg.id)} className={`flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-all ${pkg.enabled ? 'bg-surface-active/50' : 'opacity-60 hover:opacity-80'}`}>
-                <div className={`shrink-0 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${pkg.enabled ? 'bg-accent border-accent' : 'bg-transparent border-border'}`}>
-                  {pkg.enabled && <svg className="w-3 h-3 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3}><polyline points="20 6 9 17 4 12" /></svg>}
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-text">{pkg.name}</p>
-                  <p className="text-xs text-text-muted">{pkg.description}</p>
-                </div>
-                <code className="text-xs text-accent hidden sm:block">{pkg.wingetId}</code>
-              </div>
-            ))}
-          </div>
+    <div className="space-y-10">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Package size={24} className="text-accent" />
+          <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('software.title')}</h2>
         </div>
-      ))}
+        <span className="text-sm text-text-dim">
+          {state.softwarePackages.filter((p) => p.enabled).length}/{SOFTWARE_CATALOG.length} {t('software.selected')}
+        </span>
+      </div>
+
+      <div className="flex items-center gap-3">
+        <div className="relative flex-1">
+          <Search size={20} className="absolute left-4 top-1/2 -translate-y-1/2 text-text-dim" />
+          <input
+            type="text"
+            className="w-full bg-surface-dark border border-border rounded-xl pl-12 pr-5 h-12 text-base text-text placeholder:text-text-dim/30 focus:outline-none focus:border-accent/50 transition-all"
+            placeholder={t('software.search')}
+          />
+        </div>
+        <button
+          onClick={() => dispatch({ type: 'SET_ALL_SOFTWARE', payload: true })}
+          className="h-12 px-5 rounded-xl bg-accent/10 border border-accent/30 text-sm font-medium text-accent hover:bg-accent/20 transition-all"
+        >
+          {t('software.selectAll')}
+        </button>
+        <button
+          onClick={() => dispatch({ type: 'SET_ALL_SOFTWARE', payload: false })}
+          className="h-12 px-5 rounded-xl bg-surface border border-border text-sm font-medium text-text-dim hover:text-text hover:border-zinc-600 transition-all"
+        >
+          {t('software.deselectAll')}
+        </button>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {SOFTWARE_CATALOG.map((pkg) => {
+          const enabled = state.softwarePackages.find((p) => p.id === pkg.id)?.enabled ?? false;
+          const displayName = localeLabel(pkg.name);
+          const displayDesc = localeLabel(pkg.description);
+          return (
+            <motion.button
+              key={pkg.id}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: SOFTWARE_CATALOG.indexOf(pkg) * 0.03 }}
+              onClick={() => togglePackage(pkg.id)}
+              className={`relative text-left p-6 rounded-2xl border transition-all ${
+                enabled
+                  ? 'border-accent/50 bg-accent/5 shadow-[0_0_10px_rgba(59,130,246,0.1)]'
+                  : 'border-border bg-surface/50 hover:border-zinc-600'
+              }`}
+            >
+              <div className="flex items-start gap-4">
+                <div className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-base font-bold ${
+                  enabled ? 'bg-accent/20 text-accent' : 'bg-surface-dark text-text-dim'
+                }`}>
+                  <Package size={18} />
+                </div>
+                <div className="min-w-0">
+                  <p className={`text-base font-medium truncate ${enabled ? 'text-white' : 'text-text'}`}>
+                    {displayName}
+                  </p>
+                  <p className="text-sm text-text-muted mt-1 line-clamp-2 leading-relaxed">{displayDesc}</p>
+                  <p className="text-xs text-text-dim/50 mt-2 font-mono truncate">{pkg.wingetId}</p>
+                </div>
+              </div>
+            </motion.button>
+          );
+        })}
+      </div>
     </div>
   );
 }

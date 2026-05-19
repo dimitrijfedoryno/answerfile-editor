@@ -1,3 +1,12 @@
+export type LocaleString = { en: string; cs: string; de: string };
+
+export type Language = keyof LocaleString;
+
+export function localeLabel(s: LocaleString | string, lang: Language): string {
+  if (typeof s === 'string') return s;
+  return s[lang] || s.en;
+}
+
 export interface UserAccount {
   id: string;
   name: string;
@@ -9,8 +18,8 @@ export interface UserAccount {
 export interface DebloatItem {
   id: string;
   appName: string;
-  displayName: string;
-  description: string;
+  displayName: LocaleString;
+  description: LocaleString;
   enabled: boolean;
   originalLine: string;
   lineIndex: number;
@@ -45,8 +54,8 @@ export interface GeneralNetworkSecurity {
 
 export interface SystemTweak {
   id: string;
-  label: string;
-  description: string;
+  label: LocaleString;
+  description: LocaleString;
   category: 'privacy' | 'ui' | 'performance';
   powershellCommand: string;
   regCommand: string;
@@ -56,9 +65,9 @@ export interface SystemTweak {
 export interface SoftwarePackage {
   id: string;
   wingetId: string;
-  name: string;
+  name: LocaleString;
   category: 'browsers' | 'development' | 'games' | 'multimedia' | 'utilities' | 'communication';
-  description: string;
+  description: LocaleString;
   enabled: boolean;
 }
 

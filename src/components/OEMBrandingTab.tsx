@@ -1,72 +1,58 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Building2, Globe, Phone, Clock, Image as ImgIcon, Laptop } from 'lucide-react';
+import { Building2, Globe, Monitor, Phone, CircleHelp, Image } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function OEMBrandingTab() {
   const { state, dispatch, addChange } = useApp();
-  const oem = state.oemBranding;
+  const { t } = useTranslation();
 
-  const update = (payload: Partial<typeof oem>) => {
-    dispatch({ type: 'UPDATE_OEM_BRANDING', payload });
+  const handleChange = (field: string, value: string) => {
+    dispatch({ type: 'UPDATE_OEM_BRANDING', payload: { [field]: value } });
+    addChange('modified', t(`branding.fields.${field}`), value);
   };
 
-  const set = (key: string, val: string) => {
-    update({ [key]: val });
-    const labels: Record<string, string> = { manufacturer: 'Manufacturer', model: 'Model', supportURL: 'Support URL', supportHours: 'Support Hours', phone: 'Phone', wallpaperUrl: 'Wallpaper URL' };
-    if (val) addChange('modified', labels[key] || key, `Set to "${val}"`);
-  };
+  const fields: { key: string; icon: React.ReactNode; labelKey: string; placeholderKey: string }[] = [
+    { key: 'manufacturer', icon: <Building2 size={18} />, labelKey: 'branding.fields.manufacturer', placeholderKey: 'branding.placeholder.manufacturer' },
+    { key: 'model', icon: <Monitor size={18} />, labelKey: 'branding.fields.model', placeholderKey: 'branding.placeholder.model' },
+    { key: 'supportURL', icon: <Globe size={18} />, labelKey: 'branding.fields.supportUrl', placeholderKey: 'branding.placeholder.supportUrl' },
+    { key: 'phone', icon: <Phone size={18} />, labelKey: 'branding.fields.supportPhone', placeholderKey: 'branding.placeholder.supportPhone' },
+    { key: 'supportHours', icon: <CircleHelp size={18} />, labelKey: 'branding.fields.supportHours', placeholderKey: 'branding.placeholder.supportHours' },
+    { key: 'wallpaperUrl', icon: <Image size={18} />, labelKey: 'branding.fields.logoPath', placeholderKey: 'branding.placeholder.logoPath' },
+  ];
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2 mb-2">
-        <Building2 size={20} className="text-accent" />
-        <h2 className="text-lg font-semibold">OEM Information &amp; Branding</h2>
+    <div className="space-y-10">
+      <div className="flex items-center gap-3">
+        <Building2 size={24} className="text-accent" />
+        <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('branding.title')}</h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="space-y-1.5 p-4 rounded-xl bg-surface border border-border">
-          <label className="flex items-center gap-2 text-xs text-text-dim font-medium"><Building2 size={14} /> Manufacturer</label>
-          <input type="text" value={oem.manufacturer} onChange={(e) => set('manufacturer', e.target.value)} placeholder="e.g. Dell Inc." className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.03 }} className="space-y-1.5 p-4 rounded-xl bg-surface border border-border">
-          <label className="flex items-center gap-2 text-xs text-text-dim font-medium"><Laptop size={14} /> Model</label>
-          <input type="text" value={oem.model} onChange={(e) => set('model', e.target.value)} placeholder="e.g. XPS 15" className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 }} className="space-y-1.5 p-4 rounded-xl bg-surface border border-border">
-          <label className="flex items-center gap-2 text-xs text-text-dim font-medium"><Globe size={14} /> Support URL</label>
-          <input type="text" value={oem.supportURL} onChange={(e) => set('supportURL', e.target.value)} placeholder="https://support.example.com" className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.09 }} className="space-y-1.5 p-4 rounded-xl bg-surface border border-border">
-          <label className="flex items-center gap-2 text-xs text-text-dim font-medium"><Clock size={14} /> Support Hours</label>
-          <input type="text" value={oem.supportHours} onChange={(e) => set('supportHours', e.target.value)} placeholder="e.g. 24/7" className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="space-y-1.5 p-4 rounded-xl bg-surface border border-border">
-          <label className="flex items-center gap-2 text-xs text-text-dim font-medium"><Phone size={14} /> Support Phone</label>
-          <input type="text" value={oem.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+1-800-555-0199" className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        </motion.div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {fields.map((field, idx) => (
+          <motion.div
+            key={field.key}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: idx * 0.05 }}
+            className="p-8 rounded-2xl bg-surface border border-border"
+          >
+            <label className="text-sm font-medium text-text-dim mb-3 flex items-center gap-2">
+              {field.icon}
+              {t(field.labelKey)}
+            </label>
+            <input
+              type="text"
+              value={(state.oemBranding as unknown as Record<string, string>)[field.key] || ''}
+              onChange={(e) => handleChange(field.key, e.target.value)}
+              className="w-full bg-surface-dark border border-border rounded-xl px-4 h-12 text-base text-text placeholder:text-text-dim/30 focus:outline-none focus:border-accent/50 transition-all"
+              placeholder={t(field.placeholderKey)}
+            />
+          </motion.div>
+        ))}
       </div>
-
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }} className="p-4 rounded-xl bg-surface border border-border">
-        <div className="flex items-start gap-3 mb-3">
-          <ImgIcon size={18} className="text-accent mt-0.5" />
-          <div>
-            <p className="text-sm font-medium text-text">Custom Wallpaper</p>
-            <p className="text-xs text-text-muted">URL to a .jpg or .png image — downloaded and set as desktop background on first boot</p>
-          </div>
-        </div>
-        <input type="text" value={oem.wallpaperUrl} onChange={(e) => set('wallpaperUrl', e.target.value)} placeholder="https://example.com/wallpaper.jpg" className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent" />
-        {oem.wallpaperUrl && (
-          <div className="mt-3 p-3 rounded-lg bg-gold/5 border border-gold/20 text-xs text-text-muted">
-            <p className="flex items-center gap-1 text-gold"><ImgIcon size={12} /> Wallpaper will be downloaded via PowerShell and set as desktop background</p>
-          </div>
-        )}
-      </motion.div>
     </div>
   );
 }

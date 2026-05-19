@@ -7,7 +7,28 @@ export function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-const LOCALE_MAP: Record<string, string> = {
+export const LOCALE_NAMES: Record<string, string> = {
+  'cs-CZ': 'Čeština (CZ)',
+  'en-US': 'English (US)',
+  'de-DE': 'Deutsch (DE)',
+  'fr-FR': 'Français (FR)',
+  'es-ES': 'Español (ES)',
+  'it-IT': 'Italiano (IT)',
+  'pl-PL': 'Polski (PL)',
+  'pt-BR': 'Português (BR)',
+  'ru-RU': 'Русский (RU)',
+  'ja-JP': '日本語 (JP)',
+  'ko-KR': '한국어 (KR)',
+  'zh-CN': '中文 (CN)',
+  'nl-NL': 'Nederlands (NL)',
+  'sv-SE': 'Svenska (SE)',
+  'da-DK': 'Dansk (DK)',
+  'fi-FI': 'Suomi (FI)',
+  'nb-NO': 'Norsk (NO)',
+  'tr-TR': 'Türkçe (TR)',
+};
+
+export const LOCALE_MAP: Record<string, string> = {
   'cs-CZ': '0405:00000405',
   'en-US': '0409:00000409',
   'de-DE': '0407:00000407',

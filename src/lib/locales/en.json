@@ -1,0 +1,321 @@
+{
+  "sidebar": {
+    "tabs": {
+      "general": "General",
+      "localization": "Region & Lang",
+      "storage": "Storage",
+      "windows": "Edition",
+      "users": "Users",
+      "software": "Software",
+      "debloat": "Debloat",
+      "network": "Security",
+      "network-adv": "Net Advanced",
+      "tweaks": "Tweaks",
+      "ux-tweaks": "UX Tweaks",
+      "branding": "Branding",
+      "custom": "Scripts"
+    },
+    "footer": {
+      "livePreview": "Live Preview",
+      "hidePreview": "Hide Preview",
+      "newUpload": "New / Upload",
+      "generate": "Generate XML"
+    },
+    "filename": "New File"
+  },
+  "common": {
+    "search": "Search apps...",
+    "enabled": "Enabled",
+    "disabled": "Disabled",
+    "active": "Active",
+    "off": "Off",
+    "remove": "Remove",
+    "keep": "Keep",
+    "all": "All",
+    "none": "None",
+    "cancel": "Cancel",
+    "download": "Download",
+    "generating": "Generating...",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "general": {
+    "presets": {
+      "title": "Configuration Preset",
+      "minimal": {
+        "title": "Clean Windows (Minimal)",
+        "desc": "Interactive installation. Preserves standard Windows setup flow, no bloatware removal or system changes. Ideal for a clean, unaltered environment."
+      },
+      "default": {
+        "title": "Optimized Windows (Default)",
+        "desc": "Fully automated installation. Creates local admin accounts, skips OOBE, and enables basic debloat and optimizations."
+      }
+    },
+    "bypasses": {
+      "title": "Installation Bypasses",
+      "subtitle": "Windows 11 hardware requirement overrides"
+    },
+    "toggles": {
+      "bypassTPMCheck": { "label": "Bypass TPM Check", "desc": "Disable TPM 2.0 requirement for Windows 11 installation" },
+      "bypassSecureBootCheck": { "label": "Bypass Secure Boot Check", "desc": "Disable Secure Boot requirement for Windows 11 installation" },
+      "bypassRAMCheck": { "label": "Bypass RAM Check", "desc": "Disable minimum RAM requirement (4GB) check" },
+      "bypassStorageCheck": { "label": "Bypass Storage Check", "desc": "Disable minimum storage space requirement (64GB)" },
+      "bypassCPUCheck": { "label": "Bypass CPU Check", "desc": "Disable CPU generation requirement check" },
+      "hideEULA": { "label": "Skip EULA / OOBE", "desc": "Automatically accept EULA and skip OOBE screens" }
+    },
+    "change": { "minimal": "Minimal", "default": "Default" }
+  },
+  "users": {
+    "title": "User Accounts",
+    "add": "Add User",
+    "noUsers": "No user accounts. Click Add to create one.",
+    "account": "Account",
+    "encryptedOn": "Encryption ON",
+    "encryptedOff": "Encryption OFF",
+    "fields": {
+      "username": "Username",
+      "password": "Password",
+      "group": "Group"
+    },
+    "placeholder": "Username",
+    "group": {
+      "admin": "Administrators",
+      "user": "Users",
+      "guest": "Guests"
+    },
+    "change": {
+      "added": "Added new user",
+      "removed": "Removed user",
+      "password": "Password encryption"
+    }
+  },
+  "localization": {
+    "title": "Language, Region & Keyboard",
+    "fields": {
+      "uILanguage": "Setup UI Language",
+      "inputLocale": "Input / Keyboard Layout",
+      "systemLocale": "System Locale",
+      "userLocale": "User Locale",
+      "timezone": "Time Zone"
+    },
+    "timezones": {
+      "pacific": "Pacific Time (US & Canada)",
+      "central": "Central European Time",
+      "eastern": "Eastern Time (US & Canada)",
+      "gmt": "GMT (Greenwich Mean)",
+      "centralUS": "Central Time (US & Canada)"
+    }
+  },
+  "storage": {
+    "title": "Disk Management & Partitioning",
+    "mode": "Disk Config Mode",
+    "modeHint": "Auto = wipe",
+    "keep": "Keep Existing",
+    "auto": "Auto (Wipe)",
+    "custom": "Custom",
+    "partitionScheme": "Partition Scheme",
+    "uefi": "UEFI (GPT)",
+    "bios": "BIOS (MBR)",
+    "diskId": "Disk ID",
+    "winRe": "Wipe Disk?",
+    "recommended": "Recommended",
+    "info": "Selected mode affects how disks are partitioned. UEFI requires GPT, BIOS requires MBR."
+  },
+  "windows": {
+    "title": "Windows Edition & License",
+    "fields": {
+      "edition": "Edition",
+      "productKey": "Product Key",
+      "owner": "Registered Owner",
+      "organization": "Registered Organization"
+    },
+    "editions": {
+      "pro": "Windows 11 Pro",
+      "proN": "Windows 11 Pro N",
+      "proEducation": "Windows 11 Pro Education",
+      "proWorkstation": "Windows 11 Pro for Workstations",
+      "home": "Windows 11 Home",
+      "homeN": "Windows 11 Home N",
+      "enterprise": "Windows 11 Enterprise",
+      "education": "Windows 11 Education"
+    },
+    "placeholder": {
+      "owner": "e.g. John Doe",
+      "organization": "e.g. ACME Corp"
+    }
+  },
+  "security": {
+    "title": "Security Settings",
+    "toggles": {
+      "disableDefender": { "label": "Disable Windows Defender", "desc": "Turn off Microsoft Defender Antivirus permanently" },
+      "disableSmartScreen": { "label": "Disable SmartScreen", "desc": "Turn off SmartScreen filter for apps and files" },
+      "enableRDP": { "label": "Enable Remote Desktop (RDP)", "desc": "Allow remote desktop connections to this PC" },
+      "enableICMP": { "label": "Allow ICMP / Ping", "desc": "Allow inbound ICMP echo requests through the firewall" }
+    }
+  },
+  "network": {
+    "title": "Advanced Network",
+    "fields": {
+      "ipAddress": "IP Address",
+      "subnetMask": "Subnet Mask",
+      "defaultGateway": "Default Gateway",
+      "preferredDNS": "Preferred DNS",
+      "alternateDNS": "Alternate DNS"
+    },
+    "placeholder": {
+      "ip": "192.168.1.100",
+      "mask": "255.255.255.0",
+      "gateway": "192.168.1.1",
+      "dns1": "1.1.1.1",
+      "dns2": "8.8.8.8"
+    }
+  },
+  "software": {
+    "title": "Automatic Software Installation",
+    "selected": "selected",
+    "search": "Search apps...",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All"
+  },
+  "debloat": {
+    "title": "Bloatware & Services",
+    "selected": "selected",
+    "parsed": "Detected from XML",
+    "catalog": "Suggested removals",
+    "removedVia": "Removed via PowerShell",
+    "removes": "Removes",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All"
+  },
+  "tweaks": {
+    "title": "Advanced System Tweaks",
+    "enabled": "enabled",
+    "selectAll": "Select All",
+    "deselectAll": "Deselect All"
+  },
+  "ux": {
+    "title": "UX & Performance Tweaks",
+    "toggles": {
+      "skipFirstLogin": { "label": "Skip First Login Animation", "desc": "Bypass the welcome animation on first login" },
+      "classicContext": { "label": "Classic Context Menu", "desc": "Restore Windows 10 style right-click menu" },
+      "stickyKeys": { "label": "Disable Sticky Keys", "desc": "Prevent Sticky Keys prompt after 5× Shift" },
+      "taskbarSearch": { "label": "Hide Taskbar Search", "desc": "Hide the search icon on the taskbar" },
+      "taskbarChat": { "label": "Hide Chat Icon", "desc": "Hide the chat icon from the taskbar" },
+      "taskViewBtn": { "label": "Hide Task View", "desc": "Hide the Task View button" },
+      "widgets": { "label": "Hide Widgets", "desc": "Hide the widgets button from the taskbar" },
+      "copilot": { "label": "Disable Copilot", "desc": "Disable Windows Copilot integration" },
+      "snapLayout": { "label": "Disable Snap Layout", "desc": "Disable snap layout popup when hovering windows" },
+      "oneDrive": { "label": "Remove OneDrive", "desc": "Uninstall OneDrive integration" },
+      "suggestedContent": { "label": "Disable Suggestions", "desc": "Disable suggested content in Settings" }
+    }
+  },
+  "branding": {
+    "title": "OEM Information & Branding",
+    "fields": {
+      "manufacturer": "Manufacturer",
+      "model": "Model",
+      "supportUrl": "Support URL",
+      "supportPhone": "Support Phone",
+      "supportHours": "Support Hours",
+      "logoPath": "Logo / Wallpaper URL"
+    },
+    "placeholder": {
+      "manufacturer": "e.g. Dell Inc.",
+      "model": "e.g. XPS 15",
+      "supportUrl": "https://support.example.com",
+      "supportPhone": "+1-800-555-0199",
+      "supportHours": "e.g. 24/7",
+      "logoPath": "https://example.com/logo.bmp"
+    }
+  },
+  "custom": {
+    "title": "Custom PowerShell Scripts",
+    "firstLogon": "First Logon Commands",
+    "synchronous": "Synchronous Commands",
+    "placeholder": {
+      "firstLogon": "# Enter FirstLogon PowerShell commands here...",
+      "synchronous": "# Enter synchronous commands here..."
+    },
+    "info": {
+      "firstLogon": "These commands run once on first user login during OOBE.",
+      "synchronous": "These commands run during the specialize pass before first boot."
+    },
+    "changed": "Custom scripts",
+    "changedDetail": "Script content updated"
+  },
+  "upload": {
+    "title": "UnattendForge",
+    "subtitle": "Windows Answer File Editor & Generator",
+    "dropzone": {
+      "title": "Upload & Edit",
+      "desc": "Parse an existing autounattend.xml",
+      "format": ".xml format"
+    },
+    "create": {
+      "title": "Create New File",
+      "desc": "Start from scratch with defaults",
+      "button": "Create New File"
+    },
+    "errors": {
+      "invalid": "Invalid file. Please select a .xml file.",
+      "failed": "Failed to parse the XML file."
+    },
+    "loading": "Parsing file..."
+  },
+  "preview": {
+    "title": "XML Preview",
+    "chars": "{{count}} chars",
+    "lines": "{{count}} lines",
+    "copy": "Copy",
+    "copied": "Copied!"
+  },
+  "summary": {
+    "title": "Export Summary",
+    "stats": {
+      "bypasses": "Bypasses",
+      "users": "Users",
+      "disks": "Disks",
+      "debloat": "Debloat",
+      "software": "Software",
+      "tweaks": "Tweaks",
+      "ux": "UX Tweaks",
+      "security": "Security",
+      "oem": "OEM",
+      "scripts": "Scripts"
+    },
+    "changeLog": "Change Log",
+    "noChanges": "No changes recorded",
+    "cancel": "Cancel",
+    "generate": "Generate & Download",
+    "generating": "Generating...",
+    "downloaded": "autounattend.xml downloaded",
+    "error": "Failed to generate XML"
+  },
+  "dashboard": {
+    "reset": "Reset",
+    "tab": "Current tab",
+    "generate": "Generate"
+  },
+  "validation": {
+    "noUsers": "At least one user account required for the default preset",
+    "emptyUser": "All users must have a non-empty name for the default preset",
+    "diskWipe": "Disk will be formatted — all existing data will be lost",
+    "defenderBlock": "Defender is disabled but winget packages selected — downloads may be blocked"
+  },
+  "toasts": {
+    "parseSuccess": "Parsed {{file}} successfully",
+    "parseError": "Failed to parse file",
+    "networkError": "Network error while uploading file",
+    "createSuccess": "New answer file created with default settings",
+    "downloadSuccess": "autounattend.xml downloaded successfully",
+    "generateError": "Failed to generate XML",
+    "copySuccess": "XML copied to clipboard"
+  },
+  "api": {
+    "noFile": "No file provided. Please upload an autounattend.xml file.",
+    "invalidType": "Invalid file type. Only .xml files are accepted.",
+    "invalidXml": "This does not appear to be a valid Windows unattend file. The root element <unattend> was not found.",
+    "parseFailed": "Failed to parse XML file: {{message}}",
+    "missingData": "Missing parsed data"
+  }
+}

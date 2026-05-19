@@ -1,174 +1,140 @@
 'use client';
 
-import { motion, AnimatePresence } from 'framer-motion';
-import { UserPlus, Trash2, Users, Shield, AlertTriangle, Lock, Unlock } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { UserPlus, Trash2, Lock, Unlock, Users } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
-import { UserAccount } from '@/lib/types';
+import { useTranslation } from '@/hooks/useTranslation';
+import { CustomSelect } from '@/components/CustomSelect';
 
 export function UsersTab() {
   const { state, dispatch, addChange } = useApp();
-  const users = state.users;
+  const { t } = useTranslation();
 
-  const updateUser = (id: string, field: keyof UserAccount, value: string) => {
-    const updated = users.map((u) =>
-      u.id === id ? { ...u, [field]: value } : u
-    );
-    dispatch({ type: 'SET_USERS', payload: updated });
-    const user = users.find((u) => u.id === id);
-    addChange('modified', `User "${user?.name}"`, `Updated ${field}`);
+  const handleAddUser = () => {
+    const newUser = { id: `user-${Date.now()}`, name: '', password: '', group: 'Administrators' as const, encrypted: false };
+    dispatch({ type: 'SET_USERS', payload: [...state.users, newUser] });
+    addChange('added', t('users.change.added'), '');
   };
 
-  const removeUser = (id: string) => {
-    if (users.length <= 1) {
-      return;
-    }
-    const user = users.find((u) => u.id === id);
-    const updated = users.filter((u) => u.id !== id);
+  const handleRemoveUser = (idx: number) => {
+    const name = state.users[idx]?.name || '';
+    const updated = state.users.filter((_, i) => i !== idx);
     dispatch({ type: 'SET_USERS', payload: updated });
-    addChange('removed', `User "${user?.name}"`, 'Removed from list');
+    addChange('removed', t('users.change.removed'), name);
   };
 
-  const toggleEncrypted = (id: string) => {
-    const updated = users.map((u) =>
-      u.id === id ? { ...u, encrypted: !u.encrypted } : u
-    );
+  const handleUpdateUser = (idx: number, field: string, value: string | boolean) => {
+    const updated = state.users.map((u, i) => i === idx ? { ...u, [field]: value } : u);
     dispatch({ type: 'SET_USERS', payload: updated });
-    const user = users.find((u) => u.id === id);
-    addChange('modified', `User "${user?.name}"`, `Password encryption toggled`);
-  };
-
-  const addUser = () => {
-    const newUser: UserAccount = {
-      id: `user-${Date.now()}`,
-      name: 'NewUser',
-      password: '',
-      group: 'Users',
-    };
-    dispatch({ type: 'SET_USERS', payload: [...users, newUser] });
-    addChange('added', 'User "NewUser"', 'Added new user account');
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <Users size={20} className="text-accent" />
-          <h2 className="text-lg font-semibold">User Accounts</h2>
-          <span className="text-xs text-text-dim ml-2">
-            {users.length} {users.length === 1 ? 'account' : 'accounts'}
-          </span>
+    <div className="space-y-10">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <Users size={24} className="text-accent" />
+          <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('users.title')}</h2>
         </div>
         <button
-          onClick={addUser}
-          className="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-all"
+          onClick={handleAddUser}
+          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent/10 text-accent hover:bg-accent/20 text-base font-medium transition-all"
         >
-          <UserPlus size={16} />
-          Add User
+          <UserPlus size={18} />
+          {t('users.add')}
         </button>
       </div>
 
-      <AnimatePresence mode="popLayout">
-        {users.map((user, idx) => (
-          <motion.div
-            key={user.id}
-            initial={{ opacity: 0, y: -10, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.95 }}
-            transition={{ delay: idx * 0.05 }}
-            className="p-4 rounded-xl bg-surface border border-border"
-          >
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              <div className="space-y-1.5">
-                <label className="text-xs text-text-dim font-medium">
-                  Username
-                </label>
-                <input
-                  type="text"
-                  value={user.name}
-                  onChange={(e) => updateUser(user.id, 'name', e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent transition-colors"
-                  placeholder="Username"
-                />
-              </div>
+      {state.users.length === 0 && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          className="text-center py-16 text-text-dim text-base border border-dashed border-border rounded-2xl"
+        >
+          {t('users.noUsers')}
+        </motion.div>
+      )}
 
-              <div className="space-y-1.5">
-                <label className="text-xs text-text-dim font-medium">
-                  Password
-                </label>
-                <input
-                  type="text"
-                  value={user.password}
-                  onChange={(e) =>
-                    updateUser(user.id, 'password', e.target.value)
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent transition-colors"
-                  placeholder="Leave blank for no password"
-                />
-                {!user.password && (
-                  <p className="text-xs text-gold flex items-center gap-1 mt-1">
-                    <AlertTriangle size={10} />
-                    No password set
-                  </p>
-                )}
-                {user.password && (
-                  <button
-                    onClick={() => toggleEncrypted(user.id)}
-                    className={`mt-1.5 flex items-center gap-1.5 text-xs px-2 py-1 rounded-md transition-all ${
-                      user.encrypted
-                        ? 'bg-amber-950/40 text-amber-400 border border-amber-500/20'
-                        : 'bg-zinc-800/40 text-zinc-400 border border-zinc-700/30 hover:text-zinc-300'
-                    }`}
-                  >
-                    {user.encrypted ? <Lock size={11} /> : <Unlock size={11} />}
-                    {user.encrypted ? 'Encrypted (Base64)' : 'Plain text'}
-                  </button>
-                )}
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-xs text-text-dim font-medium">
-                  Group
-                </label>
-                <select
-                  value={user.group}
-                  onChange={(e) =>
-                    updateUser(user.id, 'group', e.target.value)
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-surface-active border border-border text-text text-sm focus:outline-none focus:border-accent transition-colors appearance-none"
-                >
-                  <option value="Administrators">Administrators</option>
-                  <option value="Users">Users</option>
-                </select>
-              </div>
-
-              <div className="flex items-end justify-end gap-2">
-                <span
-                  className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-medium ${
-                    user.group === 'Administrators'
-                      ? 'bg-gold/10 text-gold border border-gold/20'
-                      : 'bg-accent/10 text-accent border border-accent/20'
-                  }`}
-                >
-                  {user.group === 'Administrators' ? (
-                    <Shield size={12} />
-                  ) : (
-                    <Users size={12} />
-                  )}
-                  {user.group === 'Administrators' ? 'Admin' : 'User'}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {state.users.map((user, idx) => {
+          const isEncrypted = user.password.includes('==') && user.encrypted;
+          return (
+            <motion.div
+              key={user.id || idx}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: idx * 0.05, duration: 0.25 }}
+              className="relative p-8 rounded-2xl bg-surface border border-border hover:border-accent/30 transition-all"
+            >
+              <div className="flex items-center justify-between mb-6">
+                <span className="text-sm font-semibold text-text-dim uppercase tracking-wider">
+                  {t('users.account')} {idx + 1}
                 </span>
-                <button
-                  onClick={() => removeUser(user.id)}
-                  disabled={users.length <= 1}
-                  className="p-2 rounded-lg text-text-dim hover:text-danger hover:bg-danger/10 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                  title="Remove user"
-                >
-                  <Trash2 size={16} />
-                </button>
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => {
+                      handleUpdateUser(idx, 'encrypted', !user.encrypted);
+                      addChange('modified', t('users.change.password'), user.encrypted ? t('common.disabled') : t('common.enabled'));
+                    }}
+                    className={`p-2 rounded-lg transition-all ${user.encrypted ? 'text-gold bg-gold/10' : 'text-text-dim hover:text-text'}`}
+                    title={user.encrypted ? t('users.encryptedOn') : t('users.encryptedOff')}
+                  >
+                    {user.encrypted ? <Lock size={16} /> : <Unlock size={16} />}
+                  </button>
+                  <button
+                    onClick={() => handleRemoveUser(idx)}
+                    className="p-2 rounded-lg text-red-400/60 hover:text-red-400 hover:bg-red-500/10 transition-all"
+                  >
+                    <Trash2 size={16} />
+                  </button>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </AnimatePresence>
+
+              <div className="space-y-5">
+                <div>
+                  <label className="text-sm text-text-dim mb-2 block">{t('users.fields.username')}</label>
+                  <input
+                    type="text"
+                    value={user.name}
+                    onChange={(e) => {
+                      handleUpdateUser(idx, 'name', e.target.value);
+                      addChange('modified', t('users.fields.username'), e.target.value);
+                    }}
+                    className="w-full bg-surface-dark border border-border rounded-xl px-4 h-12 text-base text-text placeholder:text-text-dim/30 focus:outline-none focus:border-accent/50 transition-all"
+                    placeholder={t('users.placeholder')}
+                  />
+                </div>
+                <div>
+                  <label className="text-sm text-text-dim mb-2 block">{t('users.fields.password')}</label>
+                  <div className="relative">
+                    <input
+                      type={isEncrypted ? 'text' : 'password'}
+                      value={user.password}
+                      onChange={(e) => handleUpdateUser(idx, 'password', e.target.value)}
+                      className="w-full bg-surface-dark border border-border rounded-xl px-4 h-12 pr-10 text-base text-text placeholder:text-text-dim/30 focus:outline-none focus:border-accent/50 transition-all font-mono"
+                      placeholder="••••••••"
+                    />
+                    {isEncrypted && (
+                      <Lock size={14} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gold" />
+                    )}
+                  </div>
+                </div>
+                <div>
+                  <label className="text-sm text-text-dim mb-2 block">{t('users.fields.group')}</label>
+                  <CustomSelect
+                    value={user.group}
+                    onChange={(v) => handleUpdateUser(idx, 'group', v)}
+                    options={[
+                      { value: 'Administrators', label: t('users.group.admin') },
+                      { value: 'Users', label: t('users.group.user') },
+                      { value: 'Guests', label: t('users.group.guest') },
+                    ]}
+                  />
+                </div>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 }

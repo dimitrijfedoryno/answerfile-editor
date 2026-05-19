@@ -1,0 +1,321 @@
+{
+  "sidebar": {
+    "tabs": {
+      "general": "Obecné",
+      "localization": "Jazyk a oblast",
+      "storage": "Disk",
+      "windows": "Edice",
+      "users": "Uživatelé",
+      "software": "Software",
+      "debloat": "Debloat",
+      "network": "Zabezpečení",
+      "network-adv": "Síť",
+      "tweaks": "Ladění",
+      "ux-tweaks": "UX",
+      "branding": "OEM",
+      "custom": "Skripty"
+    },
+    "footer": {
+      "livePreview": "Náhled XML",
+      "hidePreview": "Skrýt náhled",
+      "newUpload": "Nový / Nahrát",
+      "generate": "Generovat XML"
+    },
+    "filename": "Nový soubor"
+  },
+  "common": {
+    "search": "Hledat...",
+    "enabled": "Zapnuto",
+    "disabled": "Vypnuto",
+    "active": "Aktivní",
+    "off": "Vypnuto",
+    "remove": "Odstranit",
+    "keep": "Ponechat",
+    "all": "Vše",
+    "none": "Žádné",
+    "cancel": "Zrušit",
+    "download": "Stáhnout",
+    "generating": "Generování...",
+    "yes": "Ano",
+    "no": "Ne"
+  },
+  "general": {
+    "presets": {
+      "title": "Předvolba konfigurace",
+      "minimal": {
+        "title": "Čisté Windows (Minimální)",
+        "desc": "Interaktivní instalace. Zachovává standardní průběh instalace Windows, bez odstraňování bloatware nebo systémových změn."
+      },
+      "default": {
+        "title": "Optimalizované Windows (Výchozí)",
+        "desc": "Plně automatická instalace. Vytvoří místní admin účet, přeskočí OOBE a povolí základní debloat a optimalizace."
+      }
+    },
+    "bypasses": {
+      "title": "Obcházení požadavků",
+      "subtitle": "Přepsání hardwarových požadavků Windows 11"
+    },
+    "toggles": {
+      "bypassTPMCheck": { "label": "Ignorovat TPM", "desc": "Zakáže požadavek na TPM 2.0 pro instalaci Windows 11" },
+      "bypassSecureBootCheck": { "label": "Ignorovat Secure Boot", "desc": "Zakáže požadavek na Secure Boot" },
+      "bypassRAMCheck": { "label": "Ignorovat kontrolu RAM", "desc": "Zakáže požadavek na minimální RAM (4GB)" },
+      "bypassStorageCheck": { "label": "Ignorovat kontrolu disku", "desc": "Zakáže požadavek na minimální místo (64GB)" },
+      "bypassCPUCheck": { "label": "Ignorovat kontrolu CPU", "desc": "Zakáže požadavek na generaci procesoru" },
+      "hideEULA": { "label": "Přeskočit EULA / OOBE", "desc": "Automaticky přijmout EULA a přeskočit OOBE" }
+    },
+    "change": { "minimal": "Minimální", "default": "Výchozí" }
+  },
+  "users": {
+    "title": "Uživatelské účty",
+    "add": "Přidat uživatele",
+    "noUsers": "Žádní uživatelé. Kliknutím na Přidat vytvoříte nového.",
+    "account": "Účet",
+    "encryptedOn": "Šifrování ZAPNUTO",
+    "encryptedOff": "Šifrování VYPNUTO",
+    "fields": {
+      "username": "Uživatelské jméno",
+      "password": "Heslo",
+      "group": "Skupina"
+    },
+    "placeholder": "Uživatelské jméno",
+    "group": {
+      "admin": "Správci",
+      "user": "Uživatelé",
+      "guest": "Hosté"
+    },
+    "change": {
+      "added": "Přidán nový uživatel",
+      "removed": "Odebrán uživatel",
+      "password": "Šifrování hesla"
+    }
+  },
+  "localization": {
+    "title": "Jazyk, oblast a klávesnice",
+    "fields": {
+      "uILanguage": "Jazyk instalačního rozhraní",
+      "inputLocale": "Vstup / Rozložení klávesnice",
+      "systemLocale": "Systémová lokalizace",
+      "userLocale": "Lokalizace uživatele",
+      "timezone": "Časové pásmo"
+    },
+    "timezones": {
+      "pacific": "Pacifický čas (US)",
+      "central": "Středoevropský čas",
+      "eastern": "Východní čas (US)",
+      "gmt": "GMT (Greenwich)",
+      "centralUS": "Centrální čas (US)"
+    }
+  },
+  "storage": {
+    "title": "Správa disků a oddílů",
+    "mode": "Režim konfigurace",
+    "modeHint": "Auto = formátovat",
+    "keep": "Ponechat stávající",
+    "auto": "Automaticky (smazat)",
+    "custom": "Vlastní",
+    "partitionScheme": "Schéma oddílů",
+    "uefi": "UEFI (GPT)",
+    "bios": "BIOS (MBR)",
+    "diskId": "ID disku",
+    "winRe": "Smazat disk?",
+    "recommended": "Doporučeno",
+    "info": "Zvolený režim ovlivňuje dělení disku. UEFI vyžaduje GPT, BIOS vyžaduje MBR."
+  },
+  "windows": {
+    "title": "Edice Windows a licence",
+    "fields": {
+      "edition": "Edice",
+      "productKey": "Produktový klíč",
+      "owner": "Vlastník",
+      "organization": "Organizace"
+    },
+    "editions": {
+      "pro": "Windows 11 Pro",
+      "proN": "Windows 11 Pro N",
+      "proEducation": "Windows 11 Pro Education",
+      "proWorkstation": "Windows 11 Pro for Workstations",
+      "home": "Windows 11 Home",
+      "homeN": "Windows 11 Home N",
+      "enterprise": "Windows 11 Enterprise",
+      "education": "Windows 11 Education"
+    },
+    "placeholder": {
+      "owner": "např. Jan Novák",
+      "organization": "např. ACME s.r.o."
+    }
+  },
+  "security": {
+    "title": "Nastavení zabezpečení",
+    "toggles": {
+      "disableDefender": { "label": "Zakázat Windows Defender", "desc": "Trvale vypne Microsoft Defender Antivirus" },
+      "disableSmartScreen": { "label": "Zakázat SmartScreen", "desc": "Vypne filtr SmartScreen pro aplikace a soubory" },
+      "enableRDP": { "label": "Povolit RDP", "desc": "Povolí vzdálenou plochu pro tento počítač" },
+      "enableICMP": { "label": "Povolit ICMP / Ping", "desc": "Povolí příchozí ICMP echo požadavky" }
+    }
+  },
+  "network": {
+    "title": "Pokročilá síť",
+    "fields": {
+      "ipAddress": "IP adresa",
+      "subnetMask": "Maska sítě",
+      "defaultGateway": "Výchozí brána",
+      "preferredDNS": "Preferovaný DNS",
+      "alternateDNS": "Alternativní DNS"
+    },
+    "placeholder": {
+      "ip": "192.168.1.100",
+      "mask": "255.255.255.0",
+      "gateway": "192.168.1.1",
+      "dns1": "1.1.1.1",
+      "dns2": "8.8.8.8"
+    }
+  },
+  "software": {
+    "title": "Automatická instalace softwaru",
+    "selected": "vybráno",
+    "search": "Hledat...",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Odznačit vše"
+  },
+  "debloat": {
+    "title": "Bloatware a služby",
+    "selected": "vybráno",
+    "parsed": "Detekováno z XML",
+    "catalog": "Doporučené odstranění",
+    "removedVia": "Odstraněno přes PowerShell",
+    "removes": "Odstraňuje",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Odznačit vše"
+  },
+  "tweaks": {
+    "title": "Pokročilé ladění systému",
+    "enabled": "aktivní",
+    "selectAll": "Vybrat vše",
+    "deselectAll": "Odznačit vše"
+  },
+  "ux": {
+    "title": "UX a výkonnostní ladění",
+    "toggles": {
+      "skipFirstLogin": { "label": "Přeskočit animaci přihlášení", "desc": "Přeskočí uvítací animaci při prvním přihlášení" },
+      "classicContext": { "label": "Klasická kontextová nabídka", "desc": "Obnoví kontextovou nabídku stylu Windows 10" },
+      "stickyKeys": { "label": "Zakázat Sticky Keys", "desc": "Zabrání dotazu na Sticky Keys po 5× stisknutí Shift" },
+      "taskbarSearch": { "label": "Skrýt hledání", "desc": "Skryje ikonu hledání na hlavním panelu" },
+      "taskbarChat": { "label": "Skrýt chat", "desc": "Skryje ikonu chatu z hlavního panelu" },
+      "taskViewBtn": { "label": "Skrýt Task View", "desc": "Skryje tlačítko Task View" },
+      "widgets": { "label": "Skrýt Widgety", "desc": "Skryje tlačítko widgetů" },
+      "copilot": { "label": "Zakázat Copilot", "desc": "Zakáže integraci Windows Copilot" },
+      "snapLayout": { "label": "Zakázat Snap Layout", "desc": "Zakáže vyskakovací okno snap rozložení" },
+      "oneDrive": { "label": "Odstranit OneDrive", "desc": "Odinstaluje OneDrive integraci" },
+      "suggestedContent": { "label": "Zakázat návrhy", "desc": "Zakáže doporučený obsah v Nastavení" }
+    }
+  },
+  "branding": {
+    "title": "OEM informace a branding",
+    "fields": {
+      "manufacturer": "Výrobce",
+      "model": "Model",
+      "supportUrl": "URL podpory",
+      "supportPhone": "Telefon podpory",
+      "supportHours": "Provozní hodiny",
+      "logoPath": "URL loga/tapety"
+    },
+    "placeholder": {
+      "manufacturer": "např. Dell Inc.",
+      "model": "např. XPS 15",
+      "supportUrl": "https://support.example.com",
+      "supportPhone": "+420 800 123 456",
+      "supportHours": "např. Po-Pá 8-17",
+      "logoPath": "https://example.com/logo.bmp"
+    }
+  },
+  "custom": {
+    "title": "Vlastní PowerShell skripty",
+    "firstLogon": "První přihlášení",
+    "synchronous": "Synchronní příkazy",
+    "placeholder": {
+      "firstLogon": "# Zde zadejte FirstLogon PowerShell příkazy...",
+      "synchronous": "# Zde zadejte synchronní příkazy..."
+    },
+    "info": {
+      "firstLogon": "Tyto příkazy se spustí jednou při prvním přihlášení během OOBE.",
+      "synchronous": "Tyto příkazy se spustí během specialize pass před prvním bootem."
+    },
+    "changed": "Vlastní skripty",
+    "changedDetail": "Obsah skriptu aktualizován"
+  },
+  "upload": {
+    "title": "UnattendForge",
+    "subtitle": "Editor odpovědních souborů Windows",
+    "dropzone": {
+      "title": "Nahrát a upravit",
+      "desc": "Zpracovat existující autounattend.xml",
+      "format": ".xml formát"
+    },
+    "create": {
+      "title": "Vytvořit nový soubor",
+      "desc": "Začít od začátku s výchozími hodnotami",
+      "button": "Vytvořit nový"
+    },
+    "errors": {
+      "invalid": "Neplatný soubor. Vyberte .xml soubor.",
+      "failed": "Nepodařilo se zpracovat XML soubor."
+    },
+    "loading": "Zpracovávám soubor..."
+  },
+  "preview": {
+    "title": "XML náhled",
+    "chars": "{{count}} znaků",
+    "lines": "{{count}} řádků",
+    "copy": "Kopírovat",
+    "copied": "Zkopírováno!"
+  },
+  "summary": {
+    "title": "Souhrn exportu",
+    "stats": {
+      "bypasses": "Obcházení",
+      "users": "Uživatelé",
+      "disks": "Disky",
+      "debloat": "Debloat",
+      "software": "Software",
+      "tweaks": "Ladění",
+      "ux": "UX",
+      "security": "Zabezpečení",
+      "oem": "OEM",
+      "scripts": "Skripty"
+    },
+    "changeLog": "Seznam změn",
+    "noChanges": "Žádné změny",
+    "cancel": "Zrušit",
+    "generate": "Generovat a stáhnout",
+    "generating": "Generování...",
+    "downloaded": "autounattend.xml stažen",
+    "error": "Generování selhalo"
+  },
+  "dashboard": {
+    "reset": "Reset",
+    "tab": "Aktivní záložka",
+    "generate": "Generovat"
+  },
+  "validation": {
+    "noUsers": "Pro výchozí předvolbu je vyžadován alespoň jeden uživatel",
+    "emptyUser": "Všichni uživatelé musí mít vyplněné jméno",
+    "diskWipe": "Disk bude naformátován – všechna data budou smazána",
+    "defenderBlock": "Defender je vypnutý, ale winget balíčky jsou vybrány – stahování může být blokováno"
+  },
+  "toasts": {
+    "parseSuccess": "Soubor {{file}} úspěšně zpracován",
+    "parseError": "Nepodařilo se zpracovat soubor",
+    "networkError": "Chyba sítě při nahrávání",
+    "createSuccess": "Nový soubor vytvořen s výchozím nastavením",
+    "downloadSuccess": "autounattend.xml stažen",
+    "generateError": "Generování selhalo",
+    "copySuccess": "XML zkopírováno"
+  },
+  "api": {
+    "noFile": "Nebyl poskytnut žádný soubor.",
+    "invalidType": "Neplatný typ souboru. Pouze .xml soubory jsou akceptovány.",
+    "invalidXml": "Toto není platný Windows unattend soubor. Kořenový element <unattend> nebyl nalezen.",
+    "parseFailed": "Nepodařilo se zpracovat XML: {{message}}",
+    "missingData": "Chybí zpracovaná data"
+  }
+}

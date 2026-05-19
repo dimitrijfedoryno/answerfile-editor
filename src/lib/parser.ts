@@ -11,43 +11,43 @@ const DEFAULT_GENERAL: GeneralSettings = {
 };
 
 // --- Debloat static catalog ---
-const DEBLOAT_CATALOG: { id: string; appName: string; displayName: string; description: string }[] = [
-  { id: 'clipchamp', appName: 'Clipchamp.Clipchamp', displayName: 'Microsoft Clipchamp', description: 'Video editor' },
-  { id: 'copilot', appName: 'Microsoft.549981C3F5F10', displayName: 'Cortana / Copilot', description: 'AI assistant / voice assistant' },
-  { id: 'bingnews', appName: 'Microsoft.BingNews', displayName: 'MSN News', description: 'News aggregator' },
-  { id: 'bingweather', appName: 'Microsoft.BingWeather', displayName: 'MSN Weather', description: 'Weather app' },
-  { id: 'xbox-gaming', appName: 'Microsoft.GamingApp', displayName: 'Xbox App', description: 'Xbox gaming' },
-  { id: 'xbox-overlay', appName: 'Microsoft.XboxGameOverlay', displayName: 'Xbox Game Overlay', description: 'Xbox overlay' },
-  { id: 'xbox-speech', appName: 'Microsoft.XboxSpeechToTextOverlay', displayName: 'Xbox Speech To Text', description: 'Xbox voice overlay' },
-  { id: 'gethelp', appName: 'Microsoft.GetHelp', displayName: 'Get Help', description: 'Help app' },
-  { id: 'feedbackhub', appName: 'Microsoft.WindowsFeedbackHub', displayName: 'Feedback Hub', description: 'Feedback collector' },
-  { id: 'solitaire', appName: 'Microsoft.MicrosoftSolitaireCollection', displayName: 'Solitaire Collection', description: 'Microsoft Solitaire' },
-  { id: 'mixedreality', appName: 'Microsoft.MixedReality.Portal', displayName: 'Mixed Reality Portal', description: 'Mixed reality portal' },
-  { id: 'zunevideo', appName: 'Microsoft.ZuneVideo', displayName: 'Filmy a TV pořady', description: 'Movies & TV' },
-  { id: 'zunemusic', appName: 'Microsoft.ZuneMusic', displayName: 'Groove Music / Media Player', description: 'Music player' },
-  { id: 'camera', appName: 'Microsoft.WindowsCamera', displayName: 'Camera', description: 'Windows Camera app' },
-  { id: 'people', appName: 'Microsoft.People', displayName: 'People', description: 'People / Contacts app' },
-  { id: 'skype', appName: 'Microsoft.SkypeApp', displayName: 'Skype', description: 'Video calling app' },
-  { id: 'tips', appName: 'Microsoft.Getstarted', displayName: 'Tips', description: 'Windows tips collection' },
+export const DEBLOAT_CATALOG: { id: string; appName: string; displayName: { en: string; cs: string; de: string }; description: { en: string; cs: string; de: string } }[] = [
+  { id: 'clipchamp', appName: 'Clipchamp.Clipchamp', displayName: { en: 'Microsoft Clipchamp', cs: 'Microsoft Clipchamp', de: 'Microsoft Clipchamp' }, description: { en: 'Video editor', cs: 'Video editor', de: 'Videobearbeitung' } },
+  { id: 'copilot', appName: 'Microsoft.549981C3F5F10', displayName: { en: 'Cortana / Copilot', cs: 'Cortana / Copilot', de: 'Cortana / Copilot' }, description: { en: 'AI assistant / voice assistant', cs: 'AI asistent / hlasový asistent', de: 'KI-Assistent / Sprachassistent' } },
+  { id: 'bingnews', appName: 'Microsoft.BingNews', displayName: { en: 'MSN News', cs: 'MSN Zprávy', de: 'MSN Nachrichten' }, description: { en: 'News aggregator', cs: 'Agregátor zpráv', de: 'Nachrichtenaggregator' } },
+  { id: 'bingweather', appName: 'Microsoft.BingWeather', displayName: { en: 'MSN Weather', cs: 'MSN Počasí', de: 'MSN Wetter' }, description: { en: 'Weather app', cs: 'Předpověď počasí', de: 'Wetter-App' } },
+  { id: 'xbox-gaming', appName: 'Microsoft.GamingApp', displayName: { en: 'Xbox App', cs: 'Xbox aplikace', de: 'Xbox-App' }, description: { en: 'Xbox gaming', cs: 'Xbox hraní', de: 'Xbox-Spiele' } },
+  { id: 'xbox-overlay', appName: 'Microsoft.XboxGameOverlay', displayName: { en: 'Xbox Game Overlay', cs: 'Xbox herní překrytí', de: 'Xbox-Spielüberlagerung' }, description: { en: 'Xbox overlay', cs: 'Xbox překrytí', de: 'Xbox-Overlay' } },
+  { id: 'xbox-speech', appName: 'Microsoft.XboxSpeechToTextOverlay', displayName: { en: 'Xbox Speech To Text', cs: 'Xbox řeč na text', de: 'Xbox Sprache-zu-Text' }, description: { en: 'Xbox voice overlay', cs: 'Xbox hlasové překrytí', de: 'Xbox-Sprachüberlagerung' } },
+  { id: 'gethelp', appName: 'Microsoft.GetHelp', displayName: { en: 'Get Help', cs: 'Získat pomoc', de: 'Hilfe' }, description: { en: 'Help app', cs: 'Aplikace nápovědy', de: 'Hilfe-App' } },
+  { id: 'feedbackhub', appName: 'Microsoft.WindowsFeedbackHub', displayName: { en: 'Feedback Hub', cs: 'Centrum feedbacku', de: 'Feedback-Hub' }, description: { en: 'Feedback collector', cs: 'Sběrač zpětné vazby', de: 'Feedback-Sammler' } },
+  { id: 'solitaire', appName: 'Microsoft.MicrosoftSolitaireCollection', displayName: { en: 'Solitaire Collection', cs: 'Solitaire Collection', de: 'Solitaire-Sammlung' }, description: { en: 'Microsoft Solitaire', cs: 'Microsoft Solitaire', de: 'Microsoft Solitaire' } },
+  { id: 'mixedreality', appName: 'Microsoft.MixedReality.Portal', displayName: { en: 'Mixed Reality Portal', cs: 'Mixed Reality Portál', de: 'Mixed-Reality-Portal' }, description: { en: 'Mixed reality portal', cs: 'Portál smíšené reality', de: 'Portal für gemischte Realität' } },
+  { id: 'zunevideo', appName: 'Microsoft.ZuneVideo', displayName: { en: 'Movies & TV', cs: 'Filmy a TV pořady', de: 'Filme & TV' }, description: { en: 'Movies & TV app', cs: 'Aplikace Filmy a TV', de: 'Filme-&-TV-App' } },
+  { id: 'zunemusic', appName: 'Microsoft.ZuneMusic', displayName: { en: 'Groove Music / Media Player', cs: 'Groove Music / Přehrávač', de: 'Groove Music / Media Player' }, description: { en: 'Music player', cs: 'Hudební přehrávač', de: 'Musikplayer' } },
+  { id: 'camera', appName: 'Microsoft.WindowsCamera', displayName: { en: 'Camera', cs: 'Kamera', de: 'Kamera' }, description: { en: 'Windows Camera app', cs: 'Aplikace Kamera', de: 'Windows-Kamera-App' } },
+  { id: 'people', appName: 'Microsoft.People', displayName: { en: 'People', cs: 'Kontakty', de: 'Kontakte' }, description: { en: 'People / Contacts app', cs: 'Aplikace Lidé / Kontakty', de: 'Personen-/Kontakte-App' } },
+  { id: 'skype', appName: 'Microsoft.SkypeApp', displayName: { en: 'Skype', cs: 'Skype', de: 'Skype' }, description: { en: 'Video calling app', cs: 'Aplikace pro videohovory', de: 'Videoanruf-App' } },
+  { id: 'tips', appName: 'Microsoft.Getstarted', displayName: { en: 'Tips', cs: 'Tipy', de: 'Tipps' }, description: { en: 'Windows tips collection', cs: 'Sbírka tipů pro Windows', de: 'Windows-Tipps-Sammlung' } },
 ];
 
 // --- Software winget catalog ---
-const SOFTWARE_CATALOG: Omit<SoftwarePackage, 'enabled'>[] = [
-  { id: 'chrome', wingetId: 'Google.Chrome', name: 'Google Chrome', category: 'browsers', description: 'Fast and secure web browser' },
-  { id: 'firefox', wingetId: 'Mozilla.Firefox', name: 'Mozilla Firefox', category: 'browsers', description: 'Privacy-focused browser' },
-  { id: 'brave', wingetId: 'Brave.Brave', name: 'Brave Browser', category: 'browsers', description: 'Privacy browser with built-in adblock' },
-  { id: 'vscode', wingetId: 'Microsoft.VisualStudioCode', name: 'Visual Studio Code', category: 'development', description: 'Code editor by Microsoft' },
-  { id: 'notepadpp', wingetId: 'Notepad++.Notepad++', name: 'Notepad++', category: 'development', description: 'Advanced text editor' },
-  { id: 'git', wingetId: 'Git.Git', name: 'Git', category: 'development', description: 'Distributed version control' },
-  { id: '7zip', wingetId: '7zip.7zip', name: '7-Zip', category: 'utilities', description: 'File archiver' },
-  { id: 'winrar', wingetId: 'RARLab.WinRAR', name: 'WinRAR', category: 'utilities', description: 'Archive manager' },
-  { id: 'powertoys', wingetId: 'Microsoft.PowerToys', name: 'PowerToys', category: 'utilities', description: 'Windows power utilities' },
-  { id: 'discord', wingetId: 'Discord.Discord', name: 'Discord', category: 'communication', description: 'Voice & text chat for gamers' },
-  { id: 'spotify', wingetId: 'Spotify.Spotify', name: 'Spotify', category: 'multimedia', description: 'Music streaming app' },
-  { id: 'telegram', wingetId: 'Telegram.TelegramDesktop', name: 'Telegram', category: 'communication', description: 'Secure messaging app' },
-  { id: 'vlc', wingetId: 'VideoLAN.VLC', name: 'VLC Media Player', category: 'multimedia', description: 'Universal media player' },
-  { id: 'obs', wingetId: 'OBSProject.OBSStudio', name: 'OBS Studio', category: 'multimedia', description: 'Streaming & recording' },
-  { id: 'steam', wingetId: 'Valve.Steam', name: 'Steam', category: 'games', description: 'Gaming platform' },
+export const SOFTWARE_CATALOG: Omit<SoftwarePackage, 'enabled'>[] = [
+  { id: 'chrome', wingetId: 'Google.Chrome', name: { en: 'Google Chrome', cs: 'Google Chrome', de: 'Google Chrome' }, category: 'browsers', description: { en: 'Fast and secure web browser', cs: 'Rychlý a bezpečný prohlížeč', de: 'Schneller und sicherer Webbrowser' } },
+  { id: 'firefox', wingetId: 'Mozilla.Firefox', name: { en: 'Mozilla Firefox', cs: 'Mozilla Firefox', de: 'Mozilla Firefox' }, category: 'browsers', description: { en: 'Privacy-focused browser', cs: 'Prohlížeč zaměřený na soukromí', de: 'Datenschutzorientierter Browser' } },
+  { id: 'brave', wingetId: 'Brave.Brave', name: { en: 'Brave Browser', cs: 'Brave Browser', de: 'Brave Browser' }, category: 'browsers', description: { en: 'Privacy browser with built-in adblock', cs: 'Prohlížeč s vestavěnou blokací reklam', de: 'Datenschutz-Browser mit integriertem Werbeblocker' } },
+  { id: 'vscode', wingetId: 'Microsoft.VisualStudioCode', name: { en: 'Visual Studio Code', cs: 'Visual Studio Code', de: 'Visual Studio Code' }, category: 'development', description: { en: 'Code editor by Microsoft', cs: 'Editor kódu od Microsoftu', de: 'Code-Editor von Microsoft' } },
+  { id: 'notepadpp', wingetId: 'Notepad++.Notepad++', name: { en: 'Notepad++', cs: 'Notepad++', de: 'Notepad++' }, category: 'development', description: { en: 'Advanced text editor', cs: 'Pokročilý textový editor', de: 'Erweiterter Texteditor' } },
+  { id: 'git', wingetId: 'Git.Git', name: { en: 'Git', cs: 'Git', de: 'Git' }, category: 'development', description: { en: 'Distributed version control', cs: 'Distribuovaný systém správy verzí', de: 'Verteiltes Versionskontrollsystem' } },
+  { id: '7zip', wingetId: '7zip.7zip', name: { en: '7-Zip', cs: '7-Zip', de: '7-Zip' }, category: 'utilities', description: { en: 'File archiver', cs: 'Archivátor souborů', de: 'Dateiarchivierer' } },
+  { id: 'winrar', wingetId: 'RARLab.WinRAR', name: { en: 'WinRAR', cs: 'WinRAR', de: 'WinRAR' }, category: 'utilities', description: { en: 'Archive manager', cs: 'Správce archivů', de: 'Archivmanager' } },
+  { id: 'powertoys', wingetId: 'Microsoft.PowerToys', name: { en: 'PowerToys', cs: 'PowerToys', de: 'PowerToys' }, category: 'utilities', description: { en: 'Windows power utilities', cs: 'Systémové nástroje pro Windows', de: 'Systemwerkzeuge für Windows' } },
+  { id: 'discord', wingetId: 'Discord.Discord', name: { en: 'Discord', cs: 'Discord', de: 'Discord' }, category: 'communication', description: { en: 'Voice & text chat for gamers', cs: 'Hlasový a textový chat pro hráče', de: 'Sprach- und Textchat für Gamer' } },
+  { id: 'spotify', wingetId: 'Spotify.Spotify', name: { en: 'Spotify', cs: 'Spotify', de: 'Spotify' }, category: 'multimedia', description: { en: 'Music streaming app', cs: 'Hudební streamovací služba', de: 'Musik-Streaming-Dienst' } },
+  { id: 'telegram', wingetId: 'Telegram.TelegramDesktop', name: { en: 'Telegram', cs: 'Telegram', de: 'Telegram' }, category: 'communication', description: { en: 'Secure messaging app', cs: 'Bezpečná messaging aplikace', de: 'Sichere Messaging-App' } },
+  { id: 'vlc', wingetId: 'VideoLAN.VLC', name: { en: 'VLC Media Player', cs: 'VLC Media Player', de: 'VLC Media Player' }, category: 'multimedia', description: { en: 'Universal media player', cs: 'Univerzální přehrávač médií', de: 'Universeller Mediaplayer' } },
+  { id: 'obs', wingetId: 'OBSProject.OBSStudio', name: { en: 'OBS Studio', cs: 'OBS Studio', de: 'OBS Studio' }, category: 'multimedia', description: { en: 'Streaming & recording', cs: 'Streamování a nahrávání', de: 'Streaming & Aufnahme' } },
+  { id: 'steam', wingetId: 'Valve.Steam', name: { en: 'Steam', cs: 'Steam', de: 'Steam' }, category: 'games', description: { en: 'Gaming platform', cs: 'Herní platforma', de: 'Spieleplattform' } },
 ];
 
 function extractAppName(line: string): string | null {
@@ -55,23 +55,20 @@ function extractAppName(line: string): string | null {
   return m ? m[1].trim() : null;
 }
 
-const TWEAK_DEFS: Omit<SystemTweak, 'enabled'>[] = [
-  // Privacy
-  { id: 'disable-telemetry', label: 'Disable Telemetry & Data Collection', description: 'Disable telemetry and data collection', category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f' },
-  { id: 'disable-ad-id', label: 'Disable Advertising ID', description: 'Disable advertising ID tracking', category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo" /v Enabled /t REG_DWORD /d 0 /f' },
-  { id: 'disable-lock-tips', label: 'Disable Lock Screen Tips', description: 'Disable diagnostic data tips on lock screen', category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager" /v SubscribedContent-338387Enabled /t REG_DWORD /d 0 /f' },
-  { id: 'disable-bing-search', label: 'Disable Bing Search in Start', description: 'Disable Bing search integration in Start menu', category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v DisableSearchBoxSuggestions /t REG_DWORD /d 1 /f' },
-  // UI & Explorer
-  { id: 'classic-context-menu', label: 'Classic Context Menu (Win11)', description: 'Restore full right-click context menu in Windows 11', category: 'ui', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32" /f /ve' },
-  { id: 'show-file-extensions', label: 'Show File Extensions', description: 'Display known file type extensions in Explorer', category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v HideFileExt /t REG_DWORD /d 0 /f' },
-  { id: 'show-hidden-files', label: 'Show Hidden & System Files', description: 'Display hidden and system-protected files in Explorer', category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v Hidden /t REG_DWORD /d 1 /f' },
-  { id: 'hide-widgets', label: 'Hide Widgets Icon on Taskbar', description: 'Hide the widgets button from the taskbar', category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v TaskbarDa /t REG_DWORD /d 0 /f' },
-  { id: 'hide-search-chat', label: 'Hide Search / Chat Icon', description: 'Hide the search box or chat icon on taskbar', category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search" /v SearchboxTaskbarMode /t REG_DWORD /d 0 /f' },
-  // Performance
-  { id: 'disable-hibernate', label: 'Disable Hibernation', description: 'Turn off hibernation and delete hiberfil.sys', category: 'performance', powershellCommand: 'powercfg.exe /hibernate off', regCommand: 'powercfg.exe /hibernate off' },
-  { id: 'enable-long-paths', label: 'Enable Long Paths (>260 chars)', description: 'Allow file paths longer than 260 characters', category: 'performance', powershellCommand: '', regCommand: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem" /v LongPathsEnabled /t REG_DWORD /d 1 /f' },
-  { id: 'disable-sticky-keys', label: 'Disable Sticky Keys', description: 'Disable the popup prompt on 5x Shift press', category: 'performance', powershellCommand: '', regCommand: 'reg add "HKCU\\Control Panel\\Accessibility\\StickyKeys" /v Flags /t REG_SZ /d "506" /f' },
-  { id: 'skip-login-animation', label: 'Skip First-Login Animation', description: 'Skip the "We are preparing your PC" animation on first login', category: 'performance', powershellCommand: '', regCommand: 'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" /v EnableFirstLogonAnimation /t REG_DWORD /d 0 /f' },
+export const TWEAK_DEFS: Omit<SystemTweak, 'enabled'>[] = [
+  { id: 'disable-telemetry', label: { en: 'Disable Telemetry & Data Collection', cs: 'Zakázat telemetrii a sběr dat', de: 'Telemetrie & Datenerfassung deaktivieren' }, description: { en: 'Stops Windows from sending diagnostic and usage data to Microsoft.', cs: 'Zastaví odesílání diagnostických a uživatelských dat společnosti Microsoft.', de: 'Verhindert, dass Windows Diagnose- und Nutzungsdaten an Microsoft sendet.' }, category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection" /v AllowTelemetry /t REG_DWORD /d 0 /f' },
+  { id: 'disable-ad-id', label: { en: 'Disable Advertising ID', cs: 'Zakázat reklamní ID', de: 'Werbe-ID deaktivieren' }, description: { en: 'Disable advertising ID tracking', cs: 'Zakázat sledování reklamním ID', de: 'Deaktiviert die Nachverfolgung durch die Werbe-ID' }, category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo" /v Enabled /t REG_DWORD /d 0 /f' },
+  { id: 'disable-lock-tips', label: { en: 'Disable Lock Screen Tips', cs: 'Zakázat tipy na zamykací obrazovce', de: 'Sperrbildschirmtipps deaktivieren' }, description: { en: 'Disable diagnostic data tips on lock screen', cs: 'Zakázat tipy s diagnostickými daty na zamykací obrazovce', de: 'Deaktiviert Diagnosedatentipps auf dem Sperrbildschirm' }, category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager" /v SubscribedContent-338387Enabled /t REG_DWORD /d 0 /f' },
+  { id: 'disable-bing-search', label: { en: 'Disable Bing Search in Start', cs: 'Zakázat Bing vyhledávání v nabídce Start', de: 'Bing-Suche im Startmenü deaktivieren' }, description: { en: 'Disable Bing search integration in Start menu', cs: 'Zakázat integraci Bing vyhledávání v nabídce Start', de: 'Deaktiviert die Bing-Suche im Startmenü' }, category: 'privacy', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer" /v DisableSearchBoxSuggestions /t REG_DWORD /d 1 /f' },
+  { id: 'classic-context-menu', label: { en: 'Classic Context Menu (Win11)', cs: 'Klasická kontextová nabídka (Win11)', de: 'Klassisches Kontextmenü (Win11)' }, description: { en: 'Restore full right-click context menu in Windows 11', cs: 'Obnovit plnou kontextovou nabídku ve Windows 11', de: 'Stellt das vollständige Rechtsklick-Kontextmenü in Windows 11 wieder her' }, category: 'ui', powershellCommand: '', regCommand: 'reg.exe add "HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32" /f /ve' },
+  { id: 'show-file-extensions', label: { en: 'Show File Extensions', cs: 'Zobrazit přípony souborů', de: 'Dateierweiterungen anzeigen' }, description: { en: 'Display known file type extensions in Explorer', cs: 'Zobrazit přípony známých typů souborů v Průzkumníkovi', de: 'Zeigt Erweiterungen bekannter Dateitypen im Explorer an' }, category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v HideFileExt /t REG_DWORD /d 0 /f' },
+  { id: 'show-hidden-files', label: { en: 'Show Hidden & System Files', cs: 'Zobrazit skryté a systémové soubory', de: 'Versteckte & Systemdateien anzeigen' }, description: { en: 'Display hidden and system-protected files in Explorer', cs: 'Zobrazit skryté a systémem chráněné soubory v Průzkumníkovi', de: 'Zeigt versteckte und systemgeschützte Dateien im Explorer an' }, category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v Hidden /t REG_DWORD /d 1 /f' },
+  { id: 'hide-widgets', label: { en: 'Hide Widgets Icon on Taskbar', cs: 'Skrýt ikonu Widgetů na hlavním panelu', de: 'Widgets-Symbol in der Taskleiste ausblenden' }, description: { en: 'Hide the widgets button from the taskbar', cs: 'Skrýt tlačítko widgetů z hlavního panelu', de: 'Blendet die Widgets-Schaltfläche aus der Taskleiste aus' }, category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced" /v TaskbarDa /t REG_DWORD /d 0 /f' },
+  { id: 'hide-search-chat', label: { en: 'Hide Search / Chat Icon', cs: 'Skrýt ikonu hledání / chatu', de: 'Such-/Chat-Symbol ausblenden' }, description: { en: 'Hide the search box or chat icon on taskbar', cs: 'Skrýt vyhledávací pole nebo ikonu chatu na hlavním panelu', de: 'Blendet das Suchfeld oder Chat-Symbol in der Taskleiste aus' }, category: 'ui', powershellCommand: '', regCommand: 'reg add "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search" /v SearchboxTaskbarMode /t REG_DWORD /d 0 /f' },
+  { id: 'disable-hibernate', label: { en: 'Disable Hibernation', cs: 'Zakázat hibernate', de: 'Ruhezustand deaktivieren' }, description: { en: 'Turn off hibernation and delete hiberfil.sys', cs: 'Vypnout hibernaci a smazat soubor hiberfil.sys', de: 'Ruhezustand deaktivieren und hiberfil.sys löschen' }, category: 'performance', powershellCommand: 'powercfg.exe /hibernate off', regCommand: 'powercfg.exe /hibernate off' },
+  { id: 'enable-long-paths', label: { en: 'Enable Long Paths (>260 chars)', cs: 'Povolit dlouhé cesty (>260 znaků)', de: 'Lange Pfade aktivieren (>260 Zeichen)' }, description: { en: 'Allow file paths longer than 260 characters', cs: 'Povolit cesty delší než 260 znaků', de: 'Ermöglicht Dateipfade mit mehr als 260 Zeichen' }, category: 'performance', powershellCommand: '', regCommand: 'reg add "HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem" /v LongPathsEnabled /t REG_DWORD /d 1 /f' },
+  { id: 'disable-sticky-keys', label: { en: 'Disable Sticky Keys', cs: 'Zakázat Sticky Keys', de: 'StickyKeys deaktivieren' }, description: { en: 'Disable the popup prompt on 5x Shift press', cs: 'Zakázat vyskakovací okno při 5× stisknutí Shiftu', de: 'Deaktiviert die Popup-Abfrage bei 5-maligem Drücken der Umschalttaste' }, category: 'performance', powershellCommand: '', regCommand: 'reg add "HKCU\\Control Panel\\Accessibility\\StickyKeys" /v Flags /t REG_SZ /d "506" /f' },
+  { id: 'skip-login-animation', label: { en: 'Skip First-Login Animation', cs: 'Přeskočit animaci prvního přihlášení', de: 'Erste-Anmelde-Animation überspringen' }, description: { en: 'Skip the "We are preparing your PC" animation on first login', cs: 'Přeskočit animaci „Připravujeme váš počítač" při prvním přihlášení', de: 'Überspringt die „Wir bereiten Ihren PC vor\"-Animation bei der ersten Anmeldung' }, category: 'performance', powershellCommand: '', regCommand: 'reg add "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System" /v EnableFirstLogonAnimation /t REG_DWORD /d 0 /f' },
 ];
 
 const UX_DEFAULTS: UXDeepTweaks = {
@@ -203,7 +200,15 @@ export function parseUnattendXML(xmlContent: string): ParsedData {
       const appName = extractAppName(line);
       if (appName) {
         const cat = DEBLOAT_CATALOG.find((c) => c.appName.toLowerCase() === appName.toLowerCase());
-        debloatItems.push({ id: cat ? cat.id : `app-${debloatItems.length}`, appName, displayName: cat?.displayName || appName, description: cat?.description || 'Windows App Package', enabled: !line.trim().startsWith('#'), originalLine: line, lineIndex: i });
+        debloatItems.push({
+          id: cat ? cat.id : `app-${debloatItems.length}`,
+          appName,
+          displayName: cat?.displayName || { en: appName, cs: appName, de: appName },
+          description: cat?.description || { en: 'Windows App Package', cs: 'Balíček aplikace Windows', de: 'Windows-App-Paket' },
+          enabled: !line.trim().startsWith('#'),
+          originalLine: line,
+          lineIndex: i,
+        });
       }
     }
     if (/BypassTPMCheck/i.test(line)) bypassLines.bypassTPMCheck = !line.trim().startsWith('#');

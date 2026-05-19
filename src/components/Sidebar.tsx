@@ -7,15 +7,22 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp } from '@/context/AppContext';
-import { TabId } from '@/lib/types';
+import { TabId, Language } from '@/lib/types';
 import { validateState } from '@/lib/validation';
+import { useTranslation } from '@/hooks/useTranslation';
 
 interface SidebarTab {
   id: TabId;
-  label: string;
+  labelKey: string;
   icon: React.ReactNode;
   count?: number;
 }
+
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: 'en', label: 'EN' },
+  { code: 'cs', label: 'CZ' },
+  { code: 'de', label: 'DE' },
+];
 
 interface SidebarProps {
   onTogglePreview?: () => void;
@@ -26,21 +33,22 @@ interface SidebarProps {
 
 export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileClose }: SidebarProps) {
   const { state, dispatch } = useApp();
+  const { t, lang } = useTranslation();
 
   const tabs: SidebarTab[] = [
-    { id: 'general', label: 'General', icon: <Settings2 size={18} /> },
-    { id: 'localization', label: 'Region & Lang', icon: <Globe size={18} /> },
-    { id: 'storage', label: 'Storage', icon: <HardDrive size={18} /> },
-    { id: 'windows', label: 'Edition', icon: <Monitor size={18} /> },
-    { id: 'users', label: 'Users', icon: <Users size={18} />, count: state.users.length },
-    { id: 'software', label: 'Software', icon: <Package size={18} />, count: state.softwarePackages.filter((p) => p.enabled).length },
-    { id: 'debloat', label: 'Debloat', icon: <PackageX size={18} />, count: state.debloat.filter((d) => d.enabled).length },
-    { id: 'network', label: 'Security', icon: <Shield size={18} /> },
-    { id: 'network-adv', label: 'Net Advanced', icon: <Network size={18} /> },
-    { id: 'tweaks', label: 'Tweaks', icon: <Zap size={18} />, count: state.systemTweaks.filter((t) => t.enabled).length },
-    { id: 'ux-tweaks', label: 'UX Tweaks', icon: <Cpu size={18} /> },
-    { id: 'branding', label: 'Branding', icon: <Building2 size={18} /> },
-    { id: 'custom', label: 'Scripts', icon: <Code2 size={18} /> },
+    { id: 'general', labelKey: 'sidebar.tabs.general', icon: <Settings2 size={18} /> },
+    { id: 'localization', labelKey: 'sidebar.tabs.localization', icon: <Globe size={18} /> },
+    { id: 'storage', labelKey: 'sidebar.tabs.storage', icon: <HardDrive size={18} /> },
+    { id: 'windows', labelKey: 'sidebar.tabs.windows', icon: <Monitor size={18} /> },
+    { id: 'users', labelKey: 'sidebar.tabs.users', icon: <Users size={18} />, count: state.users.length },
+    { id: 'software', labelKey: 'sidebar.tabs.software', icon: <Package size={18} />, count: state.softwarePackages.filter((p) => p.enabled).length },
+    { id: 'debloat', labelKey: 'sidebar.tabs.debloat', icon: <PackageX size={18} />, count: state.debloat.filter((d) => d.enabled).length },
+    { id: 'network', labelKey: 'sidebar.tabs.network', icon: <Shield size={18} /> },
+    { id: 'network-adv', labelKey: 'sidebar.tabs.network-adv', icon: <Network size={18} /> },
+    { id: 'tweaks', labelKey: 'sidebar.tabs.tweaks', icon: <Zap size={18} />, count: state.systemTweaks.filter((t) => t.enabled).length },
+    { id: 'ux-tweaks', labelKey: 'sidebar.tabs.ux-tweaks', icon: <Cpu size={18} /> },
+    { id: 'branding', labelKey: 'sidebar.tabs.branding', icon: <Building2 size={18} /> },
+    { id: 'custom', labelKey: 'sidebar.tabs.custom', icon: <Code2 size={18} /> },
   ];
 
   const handleNavClick = (tabId: TabId) => {
@@ -63,7 +71,25 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
     onMobileClose?.();
   };
 
-  const msgs = validateState(state);
+  const msgs = validateState(state, lang);
+
+  const langSwitcher = (
+    <div className="flex items-center justify-center gap-1 px-3 py-2 border-t border-zinc-800/30">
+      {LANGUAGES.map((l) => (
+        <button
+          key={l.code}
+          onClick={() => dispatch({ type: 'SET_LANGUAGE', payload: l.code })}
+          className={`px-2.5 py-1 text-xs font-medium rounded-md transition-all duration-200 ${
+            lang === l.code
+              ? 'text-blue-400 bg-blue-500/10 border border-blue-500/30 shadow-[0_0_8px_rgba(59,130,246,0.2)]'
+              : 'text-zinc-500 hover:text-zinc-300 hover:bg-zinc-800/30 border border-transparent'
+          }`}
+        >
+          {l.label}
+        </button>
+      ))}
+    </div>
+  );
 
   const nav = (
     <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 scrollbar-thin">
@@ -85,7 +111,7 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
             <span className={`shrink-0 ${isActive ? 'text-blue-400' : 'text-zinc-500 group-hover:text-zinc-300'}`}>
               {tab.icon}
             </span>
-            <span className="truncate">{tab.label}</span>
+            <span className="truncate">{t(tab.labelKey)}</span>
             {tab.count !== undefined && tab.count > 0 && (
               <span className={`ml-auto text-xs px-1.5 py-0.5 rounded-full ${
                 isActive ? 'bg-blue-500/20 text-blue-300' : 'bg-zinc-800 text-zinc-400'
@@ -131,21 +157,21 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-700/50 text-zinc-400 hover:text-white hover:bg-zinc-800/50 text-sm font-medium transition-all"
       >
         {showPreview ? <EyeOff size={16} /> : <Eye size={16} />}
-        {showPreview ? 'Hide Preview' : 'Live Preview'}
+        {showPreview ? t('sidebar.footer.hidePreview') : t('sidebar.footer.livePreview')}
       </button>
       <button
         onClick={handleReset}
         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-zinc-700/50 text-zinc-400 hover:text-white hover:bg-zinc-800/50 text-sm font-medium transition-all"
       >
         <ArrowLeft size={16} />
-        New / Upload
+        {t('sidebar.footer.newUpload')}
       </button>
       <button
         onClick={handleGenerate}
         className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-600 text-black font-semibold text-sm shadow-[0_0_15px_rgba(245,158,11,0.15)] hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-all duration-300"
       >
         <FileOutput size={16} />
-        Generate XML
+        {t('sidebar.footer.generate')}
       </button>
     </div>
   );
@@ -162,11 +188,12 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
             </h1>
           </div>
           <p className="mt-1.5 text-xs text-zinc-500 truncate">
-            {state.isCreateMode ? 'New File' : state.parsedData?.filename}
+            {state.isCreateMode ? t('sidebar.filename') : state.parsedData?.filename}
           </p>
         </div>
         {nav}
         {validation}
+        {langSwitcher}
         {footer}
       </aside>
 
@@ -201,7 +228,7 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
                       UnattendForge
                     </h1>
                     <p className="text-[11px] text-zinc-500 truncate">
-                      {state.isCreateMode ? 'New File' : state.parsedData?.filename}
+                      {state.isCreateMode ? t('sidebar.filename') : state.parsedData?.filename}
                     </p>
                   </div>
                 </div>
@@ -214,6 +241,7 @@ export function Sidebar({ onTogglePreview, showPreview, isMobileOpen, onMobileCl
               </div>
               {nav}
               {validation}
+              {langSwitcher}
               {footer}
             </motion.aside>
           </motion.div>

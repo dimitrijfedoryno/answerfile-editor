@@ -1,56 +1,71 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Code2, Info } from 'lucide-react';
+import { Code2, Terminal, Info } from 'lucide-react';
 import { useApp } from '@/context/AppContext';
+import { useTranslation } from '@/hooks/useTranslation';
 
 export function CustomScriptsTab() {
-  const { state, dispatch } = useApp();
-  const { customScripts } = state;
+  const { state, dispatch, addChange } = useApp();
+  const { t } = useTranslation();
 
-  const handleChange = (value: string) => {
+  const handleCustomChange = (value: string) => {
     dispatch({ type: 'SET_CUSTOM_SCRIPTS', payload: value });
+    addChange('modified', t('custom.changed'), t('custom.changedDetail'));
   };
 
+
+
   return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-2">
-        <Code2 size={20} className="text-accent" />
-        <h2 className="text-lg font-semibold">Custom PowerShell Scripts</h2>
+    <div className="space-y-10">
+      <div className="flex items-center gap-3">
+        <Code2 size={24} className="text-accent" />
+        <h2 className="text-xl md:text-2xl font-semibold tracking-wide">{t('custom.title')}</h2>
       </div>
 
       <motion.div
-        initial={{ opacity: 0, y: -5 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-start gap-3 p-3 rounded-xl bg-gold/5 border border-gold/20 text-sm text-gold"
+        className="p-8 rounded-2xl bg-surface border border-border"
       >
-        <Info size={16} className="shrink-0 mt-0.5" />
-        <p className="text-text-muted text-xs leading-relaxed">
-          Edit the custom script section between{' '}
-          <code className="text-accent"># Start here</code> and{' '}
-          <code className="text-accent"># End here</code> markers.
-          These commands run after the main debloat operations.
+        <div className="flex items-center gap-3 mb-6">
+          <Terminal size={22} className="text-gold" />
+          <h3 className="text-lg font-semibold text-text">{t('custom.firstLogon')}</h3>
+        </div>
+        <textarea
+          value={state.customScripts}
+          onChange={(e) => handleCustomChange(e.target.value)}
+          className="w-full h-56 bg-black/40 border border-border rounded-2xl px-5 py-4 text-base text-text font-mono leading-relaxed placeholder:text-text-dim/20 focus:outline-none focus:border-accent/50 transition-all resize-y"
+          placeholder={t('custom.placeholder.firstLogon')}
+          spellCheck={false}
+        />
+        <p className="text-sm text-text-muted mt-3 flex items-center gap-2">
+          <Info size={14} className="text-blue-400" />
+          {t('custom.info.firstLogon')}
         </p>
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: -5 }}
+        initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="relative"
+        className="p-8 rounded-2xl bg-surface border border-border"
       >
+        <div className="flex items-center gap-3 mb-6">
+          <Code2 size={22} className="text-accent" />
+          <h3 className="text-lg font-semibold text-text">{t('custom.synchronous')}</h3>
+        </div>
         <textarea
-          value={customScripts}
-          onChange={(e) => handleChange(e.target.value)}
-          className="w-full h-[400px] p-4 rounded-xl bg-[#0d0d15] border border-border text-sm font-mono text-text leading-relaxed resize-none focus:outline-none focus:border-accent transition-colors"
-          placeholder="# Enter your custom PowerShell commands here..."
+          value={state.customScripts}
+          onChange={(e) => handleCustomChange(e.target.value)}
+          className="w-full h-40 bg-black/40 border border-border rounded-2xl px-5 py-4 text-base text-text font-mono leading-relaxed placeholder:text-text-dim/20 focus:outline-none focus:border-accent/50 transition-all resize-y"
+          placeholder={t('custom.placeholder.synchronous')}
           spellCheck={false}
         />
-        <div className="absolute bottom-3 right-3 flex items-center gap-2 text-xs text-text-dim">
-          <span>{customScripts.split('\n').length} lines</span>
-          <span>·</span>
-          <span>PowerShell</span>
-        </div>
+        <p className="text-sm text-text-muted mt-3 flex items-center gap-2">
+          <Info size={14} className="text-blue-400" />
+          {t('custom.info.synchronous')}
+        </p>
       </motion.div>
     </div>
   );

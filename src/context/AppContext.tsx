@@ -1,17 +1,22 @@
 'use client';
 
-import { createContext, useContext, useReducer, useCallback, ReactNode } from 'react';
+import { createContext, useContext, useReducer, useCallback, useEffect, ReactNode } from 'react';
 import {
   ParsedData, UserAccount, DebloatItem, GeneralSettings, LocalizationSettings,
   DiskConfig, WindowsEdition, GeneralNetworkSecurity, SystemTweak,
   SoftwarePackage, AdvancedNetwork, UXDeepTweaks, OEMBranding,
-  ChangeLog, ToastMessage, TabId, PresetMode,
+  ChangeLog, ToastMessage, TabId, PresetMode, Language,
 } from '@/lib/types';
 import { getDefaultSystemTweaks, getDefaultDebloatItems, getDefaultSoftwarePackages } from '@/lib/parser';
+
+function detectLanguage(): Language {
+  return 'en';
+}
 
 interface AppState {
   parsedData: ParsedData | null;
   isCreateMode: boolean;
+  language: Language;
   preset: PresetMode;
   general: GeneralSettings;
   users: UserAccount[];
@@ -41,6 +46,7 @@ type Action =
   | { type: 'SET_USERS'; payload: UserAccount[] }
   | { type: 'SET_DEBLOAT'; payload: DebloatItem[] }
   | { type: 'TOGGLE_DEBLOAT'; payload: string }
+  | { type: 'SET_ALL_DEBLOAT'; payload: boolean }
   | { type: 'SET_CUSTOM_SCRIPTS'; payload: string }
   | { type: 'SET_LOCALIZATION'; payload: LocalizationSettings }
   | { type: 'UPDATE_LOCALIZATION'; payload: Partial<LocalizationSettings> }
@@ -50,8 +56,10 @@ type Action =
   | { type: 'UPDATE_NETWORK_SECURITY'; payload: Partial<GeneralNetworkSecurity> }
   | { type: 'SET_SYSTEM_TWEAKS'; payload: SystemTweak[] }
   | { type: 'TOGGLE_TWEAK'; payload: string }
+  | { type: 'SET_ALL_TWEAKS'; payload: boolean }
   | { type: 'SET_SOFTWARE_PACKAGES'; payload: SoftwarePackage[] }
   | { type: 'TOGGLE_SOFTWARE'; payload: string }
+  | { type: 'SET_ALL_SOFTWARE'; payload: boolean }
   | { type: 'SET_ADVANCED_NETWORK'; payload: AdvancedNetwork }
   | { type: 'UPDATE_ADVANCED_NETWORK'; payload: Partial<AdvancedNetwork> }
   | { type: 'SET_UX_DEEP_TWEAKS'; payload: UXDeepTweaks }
@@ -65,12 +73,14 @@ type Action =
   | { type: 'REMOVE_TOAST'; payload: string }
   | { type: 'ADD_CHANGE'; payload: ChangeLog }
   | { type: 'SET_PRESET'; payload: PresetMode }
+  | { type: 'SET_LANGUAGE'; payload: Language }
   | { type: 'RESET' }
   | { type: 'SET_CREATE_MODE' };
 
 const initialState: AppState = {
   parsedData: null,
   isCreateMode: false,
+  language: detectLanguage(),
   preset: 'default',
   general: { bypassTPMCheck: true, bypassSecureBootCheck: true, bypassRAMCheck: true, hideEULA: true, bypassStorageCheck: true, bypassCPUCheck: true },
   users: [], debloat: [],
@@ -96,6 +106,7 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'SET_USERS': return { ...state, users: action.payload };
     case 'SET_DEBLOAT': return { ...state, debloat: action.payload };
     case 'TOGGLE_DEBLOAT': return { ...state, debloat: state.debloat.map((i) => i.id === action.payload ? { ...i, enabled: !i.enabled } : i) };
+    case 'SET_ALL_DEBLOAT': return { ...state, debloat: state.debloat.map((i) => ({ ...i, enabled: action.payload })) };
     case 'SET_CUSTOM_SCRIPTS': return { ...state, customScripts: action.payload };
     case 'SET_LOCALIZATION': return { ...state, localization: action.payload };
     case 'UPDATE_LOCALIZATION': return { ...state, localization: { ...state.localization, ...action.payload } };
@@ -105,8 +116,10 @@ function appReducer(state: AppState, action: Action): AppState {
     case 'UPDATE_NETWORK_SECURITY': return { ...state, networkSecurity: { ...state.networkSecurity, ...action.payload } };
     case 'SET_SYSTEM_TWEAKS': return { ...state, systemTweaks: action.payload };
     case 'TOGGLE_TWEAK': return { ...state, systemTweaks: state.systemTweaks.map((t) => t.id === action.payload ? { ...t, enabled: !t.enabled } : t) };
+    case 'SET_ALL_TWEAKS': return { ...state, systemTweaks: state.systemTweaks.map((t) => ({ ...t, enabled: action.payload })) };
     case 'SET_SOFTWARE_PACKAGES': return { ...state, softwarePackages: action.payload };
     case 'TOGGLE_SOFTWARE': return { ...state, softwarePackages: state.softwarePackages.map((p) => p.id === action.payload ? { ...p, enabled: !p.enabled } : p) };
+    case 'SET_ALL_SOFTWARE': return { ...state, softwarePackages: state.softwarePackages.map((p) => ({ ...p, enabled: action.payload })) };
     case 'SET_ADVANCED_NETWORK': return { ...state, advancedNetwork: action.payload };
     case 'UPDATE_ADVANCED_NETWORK': return { ...state, advancedNetwork: { ...state.advancedNetwork, ...action.payload } };
     case 'SET_UX_DEEP_TWEAKS': return { ...state, uxDeepTweaks: action.payload };
@@ -130,6 +143,11 @@ function appReducer(state: AppState, action: Action): AppState {
         localization: state.preset === 'minimal' ? { systemLocale: 'en-US', uiLanguage: 'en-US', userLocale: 'en-US', inputLocale: '0409:00000409', setupUILanguage: 'en-US' } : state.localization,
       };
     }
+    case 'SET_LANGUAGE':
+      if (typeof window !== 'undefined') {
+        localStorage.setItem('unattendforge-lang', action.payload);
+      }
+      return { ...state, language: action.payload };
     case 'SET_CREATE_MODE':
       const defTweaks = getDefaultSystemTweaks();
       const defDebloat = getDefaultDebloatItems();
@@ -190,6 +208,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const addChange = useCallback((type: ChangeLog['type'], label: string, detail: string) => {
     dispatch({ type: 'ADD_CHANGE', payload: { type, label, detail } });
   }, []);
+
+  useEffect(() => {
+    const stored = localStorage.getItem('unattendforge-lang');
+    if (stored === 'cs' || stored === 'de') {
+      dispatch({ type: 'SET_LANGUAGE', payload: stored });
+    } else {
+      const nav = (navigator.language || '').slice(0, 2);
+      if (nav === 'cs' || nav === 'de') {
+        dispatch({ type: 'SET_LANGUAGE', payload: nav });
+      }
+    }
+  }, []);
+
   return <AppContext.Provider value={{ state, dispatch, addToast, addChange }}>{children}</AppContext.Provider>;
 }
 
