@@ -39,11 +39,11 @@ Upload an existing `autounattend.xml` to inspect and modify every aspect of the 
 | **Storage** | Auto‑wipe (UEFI/GPT or BIOS/MBR partition layouts) vs keep existing partitions |
 | **Edition** | Windows 11 Home / Pro / Enterprise / Education, optional product key entry, EULA auto‑accept |
 | **Users** | Add / remove / edit local accounts with group assignment (Administrators / Users), password encryption toggle (Base64 + `<PlainText>false</PlainText>`) |
-| **Software** | 15 winget packages across 6 categories (Browsers, Development, Gaming, Multimedia, Utilities, Communication) with search — installed silently after OOBE |
-| **Debloat** | 17 catalog items (Clipchamp, Copilot, Xbox trio, Bing apps, Skype, Teams, OneDrive, …) with search, multi‑select, and toggle‑all. Handles both parsed and fresh `Remove-AppxPackage` commands |
+| **Software** | 15 winget packages across 6 categories (Browsers, Development, Gaming, Multimedia, Utilities, Communication) with search and Select All / Deselect All — installed silently after OOBE |
+| **Debloat** | 17 catalog items (Clipchamp, Copilot, Xbox trio, Bing apps, Skype, Teams, OneDrive, …) with search, multi‑select, and Select All / Deselect All. Handles both parsed and fresh `Remove-AppxPackage` commands |
 | **Security** | Network profile (Private / Public), disable Defender, disable SmartScreen, enable RDP, allow ICMP |
 | **Network Advanced** | DHCP vs static IP + subnet + gateway, DNS presets (Cloudflare / Google / Quad9 / OpenDNS), custom DNS, disable NetBIOS / IPv6 / SMBv1 |
-| **Tweaks** | 14 tweaks in 3 categories — Privacy (telemetry, advertising ID, Bing search), UI & Explorer (classic context menu, file extensions, hidden files, widgets), Performance (hibernate, long paths, sticky keys, login animation) |
+| **Tweaks** | 15 tweaks in 3 categories — Privacy (telemetry, advertising ID, Bing search), UI & Explorer (classic context menu, file extensions, hidden files, widgets), Performance (hibernate, long paths, sticky keys, login animation, fast startup) with Select All / Deselect All |
 | **UX Deep** | Power scheme (Balanced / High Performance / Ultimate Performance), skip first‑login animation, classic context menu, disable Sticky Keys |
 | **Branding** | OEM manufacturer, model, support URL/hours/phone, custom wallpaper URL (downloaded via PowerShell) |
 | **Custom Scripts** | Monospace textarea for arbitrary PowerShell between `# Start here` / `# End here` markers, injected verbatim into the CDATA block |
@@ -59,7 +59,8 @@ Upload an existing `autounattend.xml` to inspect and modify every aspect of the 
 | **Styling** | Tailwind CSS v4 — utility‑first, responsive breakpoints, custom `bg-surface` / `text-accent` / `text-gold` palette |
 | **Animation** | Framer Motion 12 — layout animations, spring transitions, `AnimatePresence` for drawer & modals |
 | **Icons** | Lucide React — consistent 16–22px iconography across sidebar, tabs, and dialogs |
-| **State** | React Context + `useReducer` — typed action dispatcher, 30+ action types, change‑log capture |
+| **State** | React Context + `useReducer` — typed action dispatcher, 33+ action types, change‑log capture |
+| **Select** | Custom `CustomSelect` component — fully styled dropdown replaces native `<select>` for consistent dark‑theme appearance across all browsers |
 | **XML Engine** | `fast-xml-parser` v5 — lossless two‑way XML <-> JSON conversion with custom CDATA extraction via regex |
 | **Fonts** | Geist (Sans + Mono) by Vercel |
 
@@ -148,7 +149,7 @@ Choose **Upload & Edit** to parse an existing `autounattend.xml`, or **Create Ne
 
 Navigate the 13 tabs via the fixed left sidebar. Every change is tracked in the change log and reflected instantly:
 
-- Toggle bypasses, select locales, choose disk strategy, add users with encrypted passwords, pick winget packages, mark bloatware for removal, tune registry tweaks, configure static networking, set OEM branding, and write custom PowerShell scripts.
+- Toggle bypasses, select locales, choose disk strategy, add users with encrypted passwords, pick winget packages with Select All / Deselect All, mark bloatware for removal, tune 15 registry tweaks, configure static networking, set OEM branding, and write custom PowerShell scripts.
 
 ### 3. Preview XML
 
@@ -182,9 +183,10 @@ src/
 │   ├── SummaryModal.tsx          # Export summary with change log
 │   ├── UploadZone.tsx            # Mode selector (Upload / Create New)
 │   ├── Toast.tsx                 # Notification stack
+│   ├── CustomSelect.tsx          # Styled dropdown replacing native <select>
 │   └── *.tsx                     # 13 individual tab components
 ├── context/
-│   └── AppContext.tsx            # useReducer state, 30+ action types
+│   └── AppContext.tsx            # useReducer state, 33+ action types
 └── lib/
     ├── types.ts                  # All TypeScript interfaces
     ├── parser.ts                 # parseUnattendXML(), catalog exports
